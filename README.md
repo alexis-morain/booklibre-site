@@ -1,4 +1,4 @@
-# Le site de Colophon
+# Le site de Booklibre
 
 Astro en sortie statique, deux pages (anglais et français), aucune intégration,
 aucun script côté client, aucune police téléchargée. Le build produit deux
@@ -28,18 +28,12 @@ React sur ce composant seul, sans convertir le reste.
 
 ## Où c'est en ligne
 
-**https://alexis-morain.github.io/colophon-site/**, et `/fr/` pour la version
-française. URL temporaire, en attendant le domaine.
+**https://booklibre.app**, et `/fr/` pour la version française. Le site est
+servi par le Worker Cloudflare `booklibre-site`, publié par `npm run deploy`.
+GitHub Pages ne garde que les renvois de l'ancienne adresse
+(`pages-redirects/`) vers booklibre.app.
 
-GitHub Pages, publié par `.github/workflows/deploy.yml` à chaque push sur
-`main` : `withastro/action` compile, `actions/deploy-pages` publie. Rien à
-faire à la main, rien à surveiller.
-
-Le dépôt du site est séparé de celui du logiciel (`colophon-site`, public),
-parce que `colophon` est privé et que Pages ne publie pas depuis un dépôt privé
-sans compte payant. Le jour où le logiciel devient public, les deux peuvent
-fusionner : `site/` va à la racine du dépôt et le workflow gagne un
-`working-directory`. Rien dans le code du site ne dépend de son emplacement.
+Le dépôt garde le nom `colophon-site`, celui d'avant le renommage en Booklibre.
 
 Cloudflare Pages reste la meilleure alternative si Pages coince un jour. Le VPS
 et Coolify sont la moins bonne option ici : héberger soi-même 20 ko de HTML
