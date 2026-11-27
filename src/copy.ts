@@ -33,6 +33,8 @@ export interface Copy {
     lede: string;
     cta: string;
     ctaAlt: string;
+    /** link to the in-browser demo at /demo/ */
+    ctaDemo: string;
     note: string;
     /** the property list beside the title, like a Notion page's properties */
     facts: { label: string; value: string; tag?: boolean }[];
@@ -70,6 +72,8 @@ export interface Copy {
     releasedLede: string;
     mac: string;
     win: string;
+    /** link to the in-browser demo at /demo/ */
+    demo: string;
     linux: string;
     source: string;
     note: string;
@@ -102,6 +106,7 @@ export const en: Copy = {
     lede: "Booklibre reads the folder, drops what would weaken the album, lays out every spread, and hands you a draft you can argue with. It runs on your machine, it has no account, and the finished PDF goes to whichever print shop you like.",
     cta: "Get Booklibre",
     ctaAlt: "Read the source",
+    ctaDemo: "Try it in your browser",
     note: "Free and open source, GPL-3.0. For macOS and Windows.",
     facts: [
       { label: "Price", value: "Free, export included" },
@@ -201,6 +206,7 @@ export const en: Copy = {
       "Download, open, point it at a folder. No account. The macOS app is signed and notarized by Apple, so it opens like any other. The Windows installer is not signed yet: SmartScreen asks once, as the README shows.",
     mac: "Download for macOS",
     win: "Download for Windows",
+    demo: "Try it in your browser first",
     linux: "Linux should build from source, but nobody has checked the app there yet.",
     source: "Build from source",
     note: "Requirements and the full walkthrough are in the repository’s README.",
@@ -277,6 +283,7 @@ export const fr: Copy = {
     lede: "Booklibre lit le dossier, écarte ce qui affaiblirait l’album, compose toutes les planches, et vous rend un brouillon avec lequel vous pouvez discuter. Tout tourne sur votre machine, sans compte, et le PDF part chez l’imprimeur de votre choix.",
     cta: "Obtenir Booklibre",
     ctaAlt: "Lire le code",
+    ctaDemo: "Essayer dans le navigateur",
     note: "Libre et gratuit, GPL-3.0. Pour macOS et Windows.",
     facts: [
       { label: "Prix", value: "Gratuit, export compris" },
@@ -376,6 +383,7 @@ export const fr: Copy = {
       "Téléchargez, ouvrez, désignez un dossier. Aucun compte. L’app macOS est signée et notarisée par Apple, elle s’ouvre comme n’importe quelle autre. L’installeur Windows n’est pas encore signé : SmartScreen pose la question une fois, comme le montre le README.",
     mac: "Télécharger pour macOS",
     win: "Télécharger pour Windows",
+    demo: "L’essayer d’abord dans le navigateur",
     linux: "Linux devrait compiler depuis les sources, mais personne n’y a encore vérifié l’app.",
     source: "Compiler depuis les sources",
     note: "Les prérequis et la marche complète sont dans le README du dépôt.",

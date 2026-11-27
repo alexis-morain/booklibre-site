@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "node scripts/verifier-demo.mjs && astro build && wrangler deploy",
+    "demo:copier": "sh -c 'test -f \"$0/index.html\" && rm -rf public/demo && cp -R \"$0\" public/demo && echo démo copiée'"
   },
   "dependencies": {
     "astro": "^5.16.2"

@@ -81,6 +81,7 @@ const alt = new URL(url(copy.altHref), Astro.site).href;
             <p class="lede">{copy.hero.lede}</p>
             <div class="actions">
               <a class="btn btn-lg" href="#get">{copy.hero.cta}</a>
+              <a class="btn-quiet" href="/demo/">{copy.hero.ctaDemo}</a>
               <a class="btn-quiet" href={config.repo}>{copy.hero.ctaAlt}</a>
             </div>
           </div>
@@ -259,6 +260,7 @@ const alt = new URL(url(copy.altHref), Astro.site).href;
                   <a class="btn btn-lg" href={config.releases}>{copy.download.mac}</a>
                   <a class="btn btn-second" href={config.releases}>{copy.download.win}</a>
                   <a class="btn-quiet" href={config.repo}>{copy.download.source}</a>
+                  <a class="btn-quiet" href="/demo/">{copy.download.demo}</a>
                 </div>
               </>
             ) : (
