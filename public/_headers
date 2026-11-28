@@ -1,0 +1,10 @@
+# Cache navigateur de la démo (booklibre.app/demo/). Sans ces lignes, chaque
+# visite revalide ses centaines de fichiers un par un (max-age=0).
+# assets/ porte des noms hachés par Vite : immuables. Les données de l'album
+# changent de contenu sous le même nom quand la démo est refaite : un jour.
+/demo/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/demo/demo-data/*
+  Cache-Control: public, max-age=86400
+/demo/fonts/*
+  Cache-Control: public, max-age=86400
