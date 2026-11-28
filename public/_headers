@@ -6,5 +6,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /demo/demo-data/*
   Cache-Control: public, max-age=86400
+# Le manifeste et les albums d'ouverture disent quels fichiers lire : un
+# manifeste resté en cache après une démo refaite réclame des fichiers qui
+# n'existent plus. Revalidés à chaque visite (un 304 quand rien n'a changé).
+/demo/demo-data/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/demo/demo-data/album-*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
 /demo/fonts/*
   Cache-Control: public, max-age=86400
