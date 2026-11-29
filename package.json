@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "node scripts/verifier-demo.mjs && astro build && wrangler deploy",
-    "demo:copier": "sh -c 'test -f \"$0/index.html\" && rm -rf public/demo && cp -R \"$0\" public/demo && echo démo copiée'"
+    "demo:copier": "sh -c 'test -f \"$0/index.html\" && rm -rf public/demo && cp -R \"$0\" public/demo && echo démo copiée'",
+    "demo:publier": "sh -c 'test -f public/demo/index.html && t=$(mktemp -d) && tar -C public -czf \"$t/demo.tar.gz\" demo && gh release upload demo \"$t/demo.tar.gz\" -R alexis-morain/colophon-site --clobber && rm -rf \"$t\" && echo démo publiée pour maj-site'"
   },
   "dependencies": {
     "astro": "^5.16.2"
