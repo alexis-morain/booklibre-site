@@ -30,8 +30,6 @@ React sur ce composant seul, sans convertir le reste.
 
 **https://booklibre.app**, et `/fr/` pour la version française. Le site est
 servi par le Worker Cloudflare `booklibre-site`, publié par `npm run deploy`.
-GitHub Pages ne garde que les renvois de l'ancienne adresse
-(`pages-redirects/`) vers booklibre.app.
 
 Le dépôt s'appelle `booklibre-site` depuis le 29/11. Un petit dépôt public
 `colophon-site` ne garde que les renvois de l'ancienne adresse

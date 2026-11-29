@@ -7,7 +7,7 @@ import { defineConfig } from "astro/config";
 // one is needed, so set it to the real domain before the first deploy.
 // Served at the root of booklibre.app by a Cloudflare Worker that only serves
 // static assets (`wrangler.jsonc`, `npm run deploy`). The old GitHub Pages
-// address keeps answering from `pages-redirects/`, one page per old path.
+// address answers from the separate `alexis-morain/colophon-site` repo.
 export default defineConfig({
   site: "https://booklibre.app",
   base: "/",
