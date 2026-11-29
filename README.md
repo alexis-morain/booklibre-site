@@ -33,7 +33,9 @@ servi par le Worker Cloudflare `booklibre-site`, publié par `npm run deploy`.
 GitHub Pages ne garde que les renvois de l'ancienne adresse
 (`pages-redirects/`) vers booklibre.app.
 
-Le dépôt garde le nom `colophon-site`, celui d'avant le renommage en Booklibre.
+Le dépôt s'appelle `booklibre-site` depuis le 29/11. Un petit dépôt public
+`colophon-site` ne garde que les renvois de l'ancienne adresse
+`alexis-morain.github.io/colophon-site/`, que la 1.0.1 installée ouvre encore.
 
 Cloudflare Pages reste la meilleure alternative si Pages coince un jour. Le VPS
 et Coolify sont la moins bonne option ici : héberger soi-même 20 ko de HTML
