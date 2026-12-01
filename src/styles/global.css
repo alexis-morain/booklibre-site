@@ -850,3 +850,73 @@ details p {
     animation-duration: 1ms !important;
   }
 }
+
+/* ---- waiting list ------------------------------------------------------------- */
+
+.attente {
+  max-width: 34rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.attente h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  color: var(--ink-strong);
+}
+
+.attente form {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.attente form[hidden] {
+  display: none;
+}
+
+.attente label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.attente select,
+.attente input {
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--ground);
+  color: var(--ink-strong);
+  font: 1rem/1 var(--sans);
+}
+
+.attente .btn {
+  justify-self: start;
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+
+.attente .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.attente-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.attente-status {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 600;
+  color: var(--pret-ink);
+}
+
+.attente-status.is-error {
+  color: var(--qual-ink);
+}

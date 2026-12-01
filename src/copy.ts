@@ -63,6 +63,21 @@ export interface Copy {
     code: string;
     checks: { label: string; value: string; tone: "qual" | "pret" }[];
   };
+  /** waiting list for countries where ordering is not open yet */
+  waitlist: {
+    title: string;
+    lede: string;
+    country: string;
+    countryPlaceholder: string;
+    email: string;
+    button: string;
+    sending: string;
+    /** html: one link to the privacy page */
+    consent: string;
+    ok: string;
+    errors: { email: string; pays: string; pays_ouvert: string; retry: string; network: string; other: string };
+    noscript: string;
+  };
   privacy: { kicker: string; title: string; body: string[] };
   download: {
     kicker: string;
@@ -179,6 +194,26 @@ export const en: Copy = {
       { label: "Fonts", value: "embedded", tone: "pret" },
       { label: "Pages", value: "96, a multiple of 4", tone: "pret" },
     ],
+  },
+  waitlist: {
+    title: "Not in France?",
+    lede: "Ordering the printed album is open in France only for now. Leave your country and your address, and we write once, when delivery opens where you live.",
+    country: "Country",
+    countryPlaceholder: "Choose your country",
+    email: "E-mail address",
+    button: "Tell me",
+    sending: "Sending…",
+    consent: "We keep the address and the country, send one e-mail when ordering opens in your country, then delete the address. <a href=\"/privacy/\">Privacy</a>.",
+    ok: "Noted.",
+    errors: {
+      email: "This e-mail address does not look right.",
+      pays: "Choose a country in the list.",
+      pays_ouvert: "Ordering is already open in this country.",
+      retry: "The list cannot take your address right now. Try again later.",
+      network: "No connection to the server. Try again later.",
+      other: "Something went wrong. Try again later.",
+    },
+    noscript: "To be told when delivery opens in your country, write to <a href=\"mailto:hello@booklibre.app\">hello@booklibre.app</a> with your country.",
   },
   privacy: {
     kicker: "What it does not do",
@@ -356,6 +391,26 @@ export const fr: Copy = {
       { label: "Polices", value: "incorporées", tone: "pret" },
       { label: "Pages", value: "96, un multiple de 4", tone: "pret" },
     ],
+  },
+  waitlist: {
+    title: "Pas en France ?",
+    lede: "La commande de l’album imprimé n’est ouverte qu’en France pour l’instant. Laissez votre pays et votre adresse : on vous écrit une fois, quand la livraison ouvre chez vous.",
+    country: "Pays",
+    countryPlaceholder: "Choisissez votre pays",
+    email: "Adresse e-mail",
+    button: "Prévenez-moi",
+    sending: "Envoi…",
+    consent: "On garde l’adresse et le pays, on envoie un seul e-mail quand la commande ouvre dans votre pays, puis on efface l’adresse. <a href=\"/privacy/\">Confidentialité</a>.",
+    ok: "C’est noté.",
+    errors: {
+      email: "Cette adresse e-mail ne semble pas correcte.",
+      pays: "Choisissez un pays dans la liste.",
+      pays_ouvert: "On peut déjà commander dans ce pays.",
+      retry: "La liste ne peut pas prendre votre adresse pour le moment. Réessayez plus tard.",
+      network: "Pas de connexion au serveur. Réessayez plus tard.",
+      other: "Un problème est survenu. Réessayez plus tard.",
+    },
+    noscript: "Pour être prévenu quand la livraison ouvre dans votre pays, écrivez à <a href=\"mailto:hello@booklibre.app\">hello@booklibre.app</a> en indiquant votre pays.",
   },
   privacy: {
     kicker: "Ce qu’il ne fait pas",

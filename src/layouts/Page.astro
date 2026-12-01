@@ -2,6 +2,7 @@
 import type { Copy } from "../copy";
 import { config } from "../copy";
 import Spread from "../components/Spread.astro";
+import Attente from "../components/Attente.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -211,6 +212,9 @@ const alt = new URL(url(copy.altHref), Astro.site).href;
             </dl>
             <p class="caption">{copy.print.profiles}</p>
           </aside>
+        </div>
+        <div class="wrap">
+          <Attente copy={copy.waitlist} lang={copy.lang} />
         </div>
       </section>
 

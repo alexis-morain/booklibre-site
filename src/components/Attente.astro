@@ -1,0 +1,108 @@
+---
+import type { Copy } from "../copy";
+
+// Waiting list for countries where ordering is not open yet. The only script on
+// the site: the page works without it, the form just stays hidden and a mailto
+// line shows instead (<noscript>).
+//
+// The relay base URL is a build-time constant: PUBLIC_RELAIS_URL. Production
+// builds use https://api.booklibre.app; point a build at the sandbox with
+//   PUBLIC_RELAIS_URL=https://<sandbox relay> npm run build
+interface Props {
+  copy: Copy["waitlist"];
+  lang: "en" | "fr";
+}
+
+const { copy, lang } = Astro.props;
+
+const relais = (import.meta.env.PUBLIC_RELAIS_URL || "https://api.booklibre.app").replace(/\/$/, "");
+
+// ISO 3166-1 alpha-2, France left out (ordering is open there). The relay holds
+// the authoritative closed list and answers 400 "pays" for a code it refuses.
+const codes =
+  "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(
+    " ",
+  );
+const names = new Intl.DisplayNames([lang], { type: "region" });
+const countries = codes
+  .map((code) => ({ code, name: names.of(code) ?? code }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+---
+
+<div class="attente">
+  <h3>{copy.title}</h3>
+  <p>{copy.lede}</p>
+  <form
+    id="attente-form"
+    hidden
+    novalidate
+    data-endpoint={`${relais}/v1/waitlist`}
+    data-lang={lang}
+    data-sending={copy.sending}
+    data-ok={copy.ok}
+    data-errors={JSON.stringify(copy.errors)}
+  >
+    <label for="attente-pays">{copy.country}</label>
+    <select id="attente-pays" name="country" required>
+      <option value="">{copy.countryPlaceholder}</option>
+      {countries.map((c) => <option value={c.code}>{c.name}</option>)}
+    </select>
+    <label for="attente-email">{copy.email}</label>
+    <input id="attente-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+    <button class="btn" type="submit">{copy.button}</button>
+    <p class="attente-note" set:html={copy.consent} />
+    <p class="attente-status" role="status" aria-live="polite"></p>
+  </form>
+  <noscript><p set:html={copy.noscript} /></noscript>
+</div>
+
+<script>
+  const form = document.getElementById("attente-form") as HTMLFormElement | null;
+  if (form) {
+    form.hidden = false;
+    const status = form.querySelector(".attente-status") as HTMLElement;
+    const button = form.querySelector("button") as HTMLButtonElement;
+    const label = button.textContent ?? "";
+    const errors = JSON.parse(form.dataset.errors ?? "{}") as Record<string, string>;
+
+    const say = (text: string, bad: boolean) => {
+      status.textContent = text;
+      status.classList.toggle("is-error", bad);
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const country = (form.elements.namedItem("country") as HTMLSelectElement).value;
+      const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
+      if (!country) return say(errors.pays, true);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say(errors.email, true);
+
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? label;
+      say("", false);
+      try {
+        const res = await fetch(form.dataset.endpoint as string, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, country, lang: form.dataset.lang, source: "site" }),
+        });
+        if (res.status === 201) {
+          form.reset();
+          say(form.dataset.ok as string, false);
+        } else if (res.status === 400) {
+          const body = await res.json().catch(() => ({}));
+          say(errors[body?.erreur] ?? errors.other, true);
+        } else if (res.status === 429 || res.status === 503) {
+          say(errors.retry, true);
+        } else {
+          say(errors.other, true);
+        }
+      } catch {
+        say(errors.network, true);
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
