@@ -1,7 +1,9 @@
 # Le site de Booklibre
 
 Astro en sortie statique, deux pages (anglais et français), aucune intégration,
-aucun script côté client, aucune police téléchargée. Le build produit deux
+un seul script côté client (le formulaire de la liste d'attente, `src/components/Attente.astro`,
+qui appelle `PUBLIC_RELAIS_URL` + `/v1/waitlist`, par défaut `https://api.booklibre.app`;
+`PUBLIC_RELAIS_URL=<relais sandbox> npm run build` pour viser le sandbox), aucune police téléchargée. Le build produit deux
 fichiers HTML d'une vingtaine de kilo-octets avec le CSS incorporé dedans.
 
 ```bash
