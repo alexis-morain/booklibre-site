@@ -3,6 +3,7 @@ import type { Copy } from "../copy";
 import { config } from "../copy";
 import Spread from "../components/Spread.astro";
 import Attente from "../components/Attente.astro";
+import Pied from "../components/Pied.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -291,17 +292,6 @@ const alt = new URL(url(copy.altHref), Astro.site).href;
       </section>
     </main>
 
-    <footer class="foot">
-      <div class="wrap">
-        <div class="foot-top">
-          <span class="mark"><i aria-hidden="true"></i>{copy.foot.title}</span>
-          <ul class="foot-links">
-            {copy.foot.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          </ul>
-        </div>
-        <p>{copy.foot.body}</p>
-        <p>{copy.foot.legal}</p>
-      </div>
-    </footer>
+    <Pied copy={copy} />
   </body>
 </html>

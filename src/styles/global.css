@@ -920,3 +920,15 @@ details p {
 .attente-status.is-error {
   color: var(--qual-ink);
 }
+
+/* ---- plain lists (support page) ----------------------------------------------- */
+
+.plain {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  max-width: 38rem;
+}
+
+.plain li + li {
+  margin-top: 0.5rem;
+}

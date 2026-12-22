@@ -1,0 +1,158 @@
+---
+import { config, en, fr } from "../copy";
+import Pied from "../components/Pied.astro";
+import "../styles/global.css";
+
+// The support page, in both languages. Plain links to four payment pages: no
+// widget, no script, nothing loaded from another server. External links open
+// in a new tab, as everywhere else on the site.
+interface Props {
+  lang: "en" | "fr";
+}
+
+const { lang } = Astro.props;
+const copy = lang === "fr" ? fr : en;
+
+const links = [
+  { name: "GitHub Sponsors", href: "https://github.com/sponsors/alexis-morain" },
+  { name: "Ko-fi", href: "https://ko-fi.com/alexismorain" },
+  { name: "Buy Me a Coffee", href: "https://buymeacoffee.com/alexismorain" },
+  { name: "PayPal", href: "https://paypal.me/alexmorain2612" },
+];
+
+const t =
+  lang === "fr"
+    ? {
+        title: "Soutenir Booklibre",
+        description:
+          "Booklibre est gratuit et libre. Il est fait et maintenu par une seule personne. Quatre façons de le soutenir, et ce que ça paie.",
+        lede: [
+          "Booklibre transforme un dossier de photos en album prêt à imprimer. Il est gratuit et libre, il marche hors ligne, sans compte et sans publicité.",
+          "Je le fais et je le maintiens seul, sur mon temps libre. Si vous l’utilisez et que vous voulez que ça continue, vous pouvez y mettre un peu d’argent.",
+        ],
+        sponsors: "GitHub Sponsors, par mois ou une seule fois, 0 % de frais",
+        moneyTitle: "Où va l’argent",
+        moneyLede: "Ce que Booklibre me coûte, sans les montants :",
+        money: [
+          "le nom de domaine booklibre.app ;",
+          "l’hébergement chez Cloudflare : le site, le relais de commande et les aperçus partageables (Workers, R2, D1, avec l’offre payante de Workers) ;",
+          "le compte Apple Developer, qui sert à signer et notariser l’app du Mac et à la tenir sur le Mac App Store ;",
+          "les albums imprimés pour vérifier que le papier tient ce que le fichier promet.",
+        ],
+        freeTitle: "Aider sans payer",
+        free: [
+          { text: "Mettre une étoile au dépôt GitHub", href: config.repo },
+          { text: "Signaler un problème", href: `${config.repo}/issues/new/choose` },
+          { text: "En parler à quelqu’un qui a des photos à imprimer" },
+          { text: "Contribuer au code", href: config.repo },
+        ],
+        legal: "Soutien volontaire, sans contrepartie. Pas de reçu fiscal.",
+        canonical: "/fr/soutenir/",
+        alt: "/support/",
+      }
+    : {
+        title: "Support Booklibre",
+        description:
+          "Booklibre is free and open source, made and maintained by one person. Four ways to support it, and what the money pays for.",
+        lede: [
+          "Booklibre turns a folder of photographs into a print-ready album. It is free and open source, it works offline, and it has no account and no ads.",
+          "I make it and maintain it alone, in my spare time. If you use it and want it to keep going, you can put a little money into it.",
+        ],
+        sponsors: "GitHub Sponsors, monthly or one-time, 0% fees",
+        moneyTitle: "Where the money goes",
+        moneyLede: "What Booklibre costs me, without the amounts:",
+        money: [
+          "the booklibre.app domain name;",
+          "hosting at Cloudflare: the site, the ordering relay and the shareable previews (Workers, R2, D1, on the paid Workers plan);",
+          "the Apple Developer account, which signs and notarises the Mac app and keeps it on the Mac App Store;",
+          "printed albums, to check that the paper holds what the file promises.",
+        ],
+        freeTitle: "Help without paying",
+        free: [
+          { text: "Star the repository on GitHub", href: config.repo },
+          { text: "Report a problem", href: `${config.repo}/issues/new/choose` },
+          { text: "Tell someone who has photos to print" },
+          { text: "Contribute to the code", href: config.repo },
+        ],
+        legal: "Voluntary support, nothing in return. No tax receipt.",
+        canonical: "/support/",
+        alt: "/fr/soutenir/",
+      };
+
+const canonical = new URL(t.canonical, Astro.site).href;
+const alt = new URL(t.alt, Astro.site).href;
+const home = lang === "fr" ? "/fr/" : "/";
+---
+
+<!doctype html>
+<html lang={lang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title} · Booklibre</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === "en" ? "fr" : "en"} href={alt} />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/social.png", Astro.site).href} />
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <a class="mark" href={home}><i aria-hidden="true"></i>Booklibre</a>
+        <nav aria-label="Sections">
+          <a class="lang" href={t.alt} hreflang={lang === "en" ? "fr" : "en"} title={copy.altTitle}>{copy.altLabel}</a>
+        </nav>
+      </header>
+    </div>
+
+    <main id="main">
+      <div class="wrap">
+        <div class="hero rise">
+          <h1>{t.title}</h1>
+          {t.lede.map((p) => <p class="lede">{p}</p>)}
+          <div class="actions">
+            <a class="btn btn-lg" href={links[0].href} target="_blank" rel="noopener">{links[0].name}</a>
+            <span class="caption" style="margin:0">{t.sponsors}</span>
+          </div>
+          <div class="actions" style="margin-top:1.25rem">
+            {
+              links.slice(1).map((l) => (
+                <a class="btn btn-second" href={l.href} target="_blank" rel="noopener">{l.name}</a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="wrap">
+          <h2>{t.moneyTitle}</h2>
+          <p>{t.moneyLede}</p>
+          <ul class="plain">{t.money.map((m) => <li>{m}</li>)}</ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>{t.freeTitle}</h2>
+          <ul class="plain">
+            {
+              t.free.map((f) => (
+                <li>{f.href ? <a href={f.href} target="_blank" rel="noopener">{f.text}</a> : f.text}</li>
+              ))
+            }
+          </ul>
+          <p class="caption">{t.legal}</p>
+        </div>
+      </section>
+    </main>
+
+    <Pied copy={copy} />
+  </body>
+</html>
