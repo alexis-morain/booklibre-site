@@ -1,5 +1,6 @@
 ---
 import { config, en, fr } from "../copy";
+import Umami from "../components/Umami.astro";
 import Pied from "../components/Pied.astro";
 import "../styles/global.css";
 
@@ -99,6 +100,7 @@ const home = lang === "fr" ? "/fr/" : "/";
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL("/social.png", Astro.site).href} />
+    <Umami />
   </head>
 
   <body>
