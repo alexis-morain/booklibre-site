@@ -289,7 +289,7 @@ export const en: Copy = {
   foot: {
     title: "Booklibre",
     body:
-      "Set in your system’s own typeface. Built with Astro, no tracker, no cookie, no font served from someone else’s server. Inside the app, the album’s default typeface is Source Sans 3, and the one the album uses is embedded in every PDF it exports.",
+      "Set in your system’s own typeface. Built with Astro, no cookie, no advertising, no font served from someone else’s server; visits are counted by Umami, hosted on our own server. Inside the app, the album’s default typeface is Source Sans 3, and the one the album uses is embedded in every PDF it exports.",
     links: [
       { label: "Source code", href: config.repo },
       { label: "Report a problem", href: `${config.repo}/issues/new/choose` },
@@ -488,7 +488,7 @@ export const fr: Copy = {
   foot: {
     title: "Booklibre",
     body:
-      "Composé dans la police de votre système. Fabriqué avec Astro, sans traqueur, sans cookie, sans police servie depuis le serveur de quelqu’un d’autre. Dans l’app, la police de l’album est par défaut Source Sans 3, et celle que l’album porte est incorporée dans chaque PDF exporté.",
+      "Composé dans la police de votre système. Fabriqué avec Astro, sans cookie, sans publicité, sans police servie depuis le serveur de quelqu’un d’autre ; les visites sont comptées par Umami, hébergé sur notre propre serveur. Dans l’app, la police de l’album est par défaut Source Sans 3, et celle que l’album porte est incorporée dans chaque PDF exporté.",
     links: [
       { label: "Code source", href: config.repo },
       { label: "Signaler un problème", href: `${config.repo}/issues/new/choose` },

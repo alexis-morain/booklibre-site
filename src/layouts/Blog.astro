@@ -2,6 +2,7 @@
 // La page d'un article, ou l'index d'une langue. Même masthead et même pied
 // que l'accueil (« La page calme »), le corps en colonne de lecture.
 import "../styles/global.css";
+import Umami from "../components/Umami.astro";
 import Pied from "../components/Pied.astro";
 import { render } from "astro:content";
 import { en, fr } from "../copy";
@@ -124,6 +125,7 @@ if (article) {
       )
     }
     {graph.map((g) => <script type="application/ld+json" set:html={jsonLd(g)} />)}
+    <Umami />
   </head>
 
   <body>
