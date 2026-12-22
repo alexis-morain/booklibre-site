@@ -932,3 +932,216 @@ details p {
 .plain li + li {
   margin-top: 0.5rem;
 }
+
+/* ---- the blog ---------------------------------------------------------------------
+   One reading column, the page's own ink, no new colour. Same corners and
+   hairlines as the rest; nothing here moves. */
+
+.crumbs {
+  padding: 1.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.6rem;
+  color: var(--line);
+}
+
+.crumbs a {
+  color: var(--muted);
+}
+
+.post,
+.index-title,
+.post-index {
+  max-width: 42rem;
+}
+
+.post {
+  padding: 1.5rem 0 4rem;
+}
+
+.index-title {
+  margin-top: 2rem;
+}
+
+.post-meta {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose {
+  margin-top: 2rem;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose li {
+  max-width: none;
+}
+
+.prose h2 {
+  margin-top: 2.75rem;
+  max-width: none;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+}
+
+.prose ul,
+.prose ol {
+  margin: 1rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose a {
+  color: var(--link);
+}
+
+.prose blockquote {
+  margin: 1.5rem 0 0;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem 0 0;
+  border-radius: var(--r-panel);
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--tag);
+  color: var(--tag-ink);
+  padding: 0.1em 0.35em;
+  border-radius: var(--r-tag);
+}
+
+.prose pre {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  font-size: 0.9rem;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.75rem 0 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose th,
+.prose td {
+  padding: 0.55rem 0.9rem 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.prose hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.post-faq,
+.post-more {
+  margin-top: 3.5rem;
+}
+
+.post-faq h2,
+.post-more h2 {
+  font-size: 1.35rem;
+}
+
+.post-cta {
+  margin-top: 3.5rem;
+  padding: 1.5rem 1.6rem 1.7rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+}
+
+.post-cta h2 {
+  font-size: 1.35rem;
+}
+
+.post-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.post-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.post-list a {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.post-list p {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.post-index time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-index a {
+  font-size: 1.15rem;
+}
