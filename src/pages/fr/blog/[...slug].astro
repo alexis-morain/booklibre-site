@@ -1,0 +1,19 @@
+---
+// L'index (slug absent) et chaque article publié de cette langue. Sans article
+// publié, getStaticPaths ne renvoie rien : ni index, ni page, ni lien.
+import Blog from "../../../layouts/Blog.astro";
+import { articles, slugOf } from "../../../lib/blog";
+
+export async function getStaticPaths() {
+  const liste = await articles("fr");
+  if (liste.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: {} },
+    ...liste.map((article) => ({ params: { slug: slugOf(article) }, props: { article } })),
+  ];
+}
+
+const { article } = Astro.props;
+---
+
+<Blog lang="fr" article={article} />

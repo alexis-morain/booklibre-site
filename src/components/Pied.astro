@@ -1,5 +1,6 @@
 ---
 import type { Copy } from "../copy";
+import { articles, indexPath, ui } from "../lib/blog";
 
 // The foot, shared by the landing page and the support pages: one place to
 // add a link, so every page that has a foot gets it.
@@ -8,6 +9,8 @@ interface Props {
 }
 
 const { copy } = Astro.props;
+// Le lien « Blog » n'existe que si cette langue a au moins un article publié.
+const hasBlog = (await articles(copy.lang)).length > 0;
 ---
 
 <footer class="foot">
@@ -15,6 +18,7 @@ const { copy } = Astro.props;
     <div class="foot-top">
       <span class="mark"><i aria-hidden="true"></i>{copy.foot.title}</span>
       <ul class="foot-links">
+        {hasBlog && <li><a href={indexPath(copy.lang)}>{ui[copy.lang].blog}</a></li>}
         {copy.foot.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
       </ul>
     </div>

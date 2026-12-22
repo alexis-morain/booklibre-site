@@ -1,0 +1,110 @@
+# La publication du blog : un article par semaine, le mardi, sans geste.
+#
+# Les articles sont des fichiers markdown datés (`src/content/blog/`). Un
+# article dont la date est future est écrit mais invisible : le site ne
+# l'inclut qu'à un build fait à partir de ce jour (`src/lib/publication.js`).
+# Ce workflow est donc le « calendrier » : tous les mardis à 06:00 UTC il
+# reconstruit le site, ce qui fait sortir l'article du jour, puis annonce
+# la nouveauté à IndexNow.
+#
+# Il tourne aussi à chaque push sur `main` qui touche le site, pour qu'une
+# correction parte sans attendre mardi. Ce déclencheur n'appelle pas IndexNow :
+# une faute de frappe corrigée n'est pas une nouveauté.
+#
+# Même squelette que `maj-site` du dépôt booklibre, et pour les mêmes raisons :
+#   - la démo n'est pas dans le dépôt (100 Mo de photos), elle revient de la
+#     release `demo` de CE dépôt, et `verifier-demo.mjs` refuse de déployer sans
+#     elle (le 29/11, un déploiement sans démo l'avait mise en 404) ;
+#   - `public/latest.json` du dépôt peut retarder sur la dernière release : il
+#     est remplacé par celui de la dernière release publiée de booklibre, sinon
+#     un déploiement du mardi ferait revenir l'updater de l'app en arrière.
+#
+# Désactivé tant que le secret `CLOUDFLARE_API_TOKEN` n'existe pas : le job le
+# dit en avertissement et s'arrête vert.
+
+name: publier
+
+on:
+  schedule:
+    - cron: "0 6 * * 2"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "astro.config.mjs"
+      - "package*.json"
+
+permissions:
+  contents: read
+
+# Deux déploiements en parallèle écriraient l'un sur l'autre : on les met en
+# file, sans annuler celui qui est en cours (un déploiement coupé net laisse
+# un site à moitié posé).
+concurrency:
+  group: publier
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Un secret ne se lit pas dans un `if:` : la question se pose ici, une fois.
+    env:
+      CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Secret Cloudflare absent
+        if: env.CF != 'true'
+        run: |
+          echo "::warning::Pas de CLOUDFLARE_API_TOKEN : le site n'est pas redéployé, aucun article ne sort."
+
+      - uses: actions/checkout@v4
+        if: env.CF == 'true'
+
+      - name: La démo et le latest.json
+        if: env.CF == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p ../maj
+          gh release download demo -p demo.tar.gz -D ../maj
+          tar -C public -xzf ../maj/demo.tar.gz
+          test -f public/demo/index.html
+          # Sans tag, `gh release download` prend la dernière release publiée
+          # (ni brouillon ni pré-version).
+          gh release download -R alexis-morain/booklibre -p latest.json -D ../maj
+          python3 -c 'import json,sys; print("latest.json de la dernière release :", json.load(open(sys.argv[1]))["version"])' ../maj/latest.json
+          cp ../maj/latest.json public/latest.json
+
+      - uses: actions/setup-node@v4
+        if: env.CF == 'true'
+        with:
+          node-version: "20"
+
+      - name: Construire et déployer
+        if: env.CF == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -eu
+          npm ci
+          node --test scripts/publication.test.mjs
+          node scripts/verifier-demo.mjs
+          npm run build
+          npx --yes wrangler deploy
+
+      - name: Vérifier ce qui est en ligne
+        if: env.CF == 'true'
+        run: |
+          set -eu
+          sleep 5
+          curl -fsS -o /dev/null https://booklibre.app/ && echo "booklibre.app : répond"
+          curl -fsS -o /dev/null https://booklibre.app/demo/ && echo "booklibre.app/demo/ : répond"
+          curl -fsS https://booklibre.app/latest.json | python3 -c 'import json,sys; print("booklibre.app/latest.json :", json.load(sys.stdin)["version"])'
+          curl -fsS https://booklibre.app/sitemap.xml | head -c 200 | grep -q "<urlset" && echo "booklibre.app/sitemap.xml : répond"
+
+      - name: Annoncer à IndexNow
+        if: env.CF == 'true' && github.event_name != 'push'
+        run: node scripts/indexnow.mjs
