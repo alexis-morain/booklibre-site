@@ -44,3 +44,15 @@ test("minutesDeLecture : au moins une, 220 mots par minute", () => {
   assert.equal(minutesDeLecture(""), 1);
   assert.equal(minutesDeLecture("mot ".repeat(660)), 3);
 });
+
+test("le pied de page porte le crédit vers la page de création de site, sur chaque langue", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const href = "https://alexis.morain.fr/creation-site-internet/";
+  for (const [file, lead] of [["dist/index.html", "Website by"], ["dist/fr/index.html", "Site réalisé par"]]) {
+    if (!existsSync(file)) continue;
+    const html = readFileSync(file, "utf8");
+    const m = html.match(new RegExp(`${lead} <a href="${href}"([^>]*)>Alexis Morain</a>`));
+    assert.ok(m, `${file} : lien de crédit absent`);
+    assert.ok(!/nofollow/.test(m[1]), `${file} : le lien ne doit pas être nofollow`);
+  }
+});

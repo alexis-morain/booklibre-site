@@ -100,6 +100,8 @@ export interface Copy {
     body: string;
     links: { label: string; href: string }[];
     legal: string;
+    /** crédit du site : « {lead} <lien>{name}</lien> » */
+    credit: { lead: string; name: string; href: string };
   };
 }
 
@@ -298,6 +300,7 @@ export const en: Copy = {
       { label: "Legal notice", href: "/legal/" },
     ],
     legal: "GPL-3.0-or-later. Your photographs are yours, and so is the file.",
+    credit: { lead: "Website by", name: "Alexis Morain", href: "https://alexis.morain.fr/creation-site-internet/" },
   },
 };
 
@@ -496,5 +499,6 @@ export const fr: Copy = {
       { label: "Mentions légales", href: "/legal/" },
     ],
     legal: "GPL-3.0-or-later. Vos photos sont à vous, le fichier aussi.",
+    credit: { lead: "Site réalisé par", name: "Alexis Morain", href: "https://alexis.morain.fr/creation-site-internet/" },
   },
 };

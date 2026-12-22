@@ -24,6 +24,6 @@ const hasBlog = (await articles(copy.lang)).length > 0;
     </div>
     <p>{copy.foot.body}</p>
     <p>{copy.foot.legal}</p>
-    <p>{copy.lang === "fr" ? "Site réalisé par" : "Website by"} <a href="https://alexis.morain.fr/creation-site-internet/" target="_blank" rel="noopener">Alexis Morain</a></p>
+    <p class="foot-credit">{copy.foot.credit.lead} <a href={copy.foot.credit.href}>{copy.foot.credit.name}</a></p>
   </div>
 </footer>

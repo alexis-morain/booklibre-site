@@ -820,6 +820,13 @@ details p {
   margin-top: 0.75rem;
 }
 
+/* Crédit : cible tactile de 44 px sans changer la mise en page. */
+.foot-credit a {
+  display: inline-block;
+  padding-block: 0.8rem;
+  margin-block: -0.8rem;
+}
+
 /* One rise, once, on transform and opacity only. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
