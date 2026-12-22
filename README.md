@@ -1,6 +1,6 @@
 # Le site de Booklibre
 
-Astro en sortie statique, deux pages (anglais et français), aucune intégration,
+Astro en sortie statique, deux pages (anglais et français) et un blog bilingue, aucune intégration,
 un seul script côté client (le formulaire de la liste d'attente, `src/components/Attente.astro`,
 qui appelle `PUBLIC_RELAIS_URL` + `/v1/waitlist`, par défaut `https://api.booklibre.app`;
 `PUBLIC_RELAIS_URL=<relais sandbox> npm run build` pour viser le sandbox), aucune police téléchargée. Le build produit deux
@@ -41,13 +41,58 @@ Cloudflare Pages reste la meilleure alternative si Pages coince un jour. Le VPS
 et Coolify sont la moins bonne option ici : héberger soi-même 20 ko de HTML
 statique achète une machine à surveiller et rien d'autre.
 
-## Le site est hors index
+## Indexation
 
-`<meta name="robots" content="noindex, nofollow">` dans
-`src/layouts/Page.astro`. La page est atteignable par son URL, pour la revue et
-pour le premier cercle, mais elle ne remonte pas dans une recherche avant que
-les captures existent et que la marque soit vérifiée. **Une ligne à supprimer
-le jour du lancement**, et c'est la seule.
+L'accueil est indexé : aucune balise `noindex`, un `robots.txt` qui autorise
+tout (les robots d'IA compris, le GEO compte) et pointe vers
+`/sitemap.xml`. Cloudflare ajoute ses content signals devant le fichier, c'est
+attendu. Le sitemap, `llms.txt` et les flux RSS sont des endpoints écrits à la
+main (`src/pages/`), sans intégration.
+
+## Le blog
+
+Bilingue, EN à la racine (`/blog/`), FR sous `/fr/blog/`. Un article par
+semaine, publié seul le mardi.
+
+**Contrat de contenu** (la routine de rédaction écrit contre lui, le schéma est
+dans `src/content.config.ts` et un champ manquant casse le build) :
+
+- `src/content/blog/en/<slug>.md` et `src/content/blog/fr/<slug>.md`, slug
+  localisé en kebab-case ASCII. URL : `/blog/<slug>/` et `/fr/blog/<slug>/`.
+- Frontmatter : `title` (≤ 60 caractères de préférence), `h1` optionnel,
+  `description` (≤ 160), `date` (jour de publication), `updated` optionnelle,
+  `lang` (`fr` ou `en`, doit être celle du dossier), `translationKey`
+  (identique sur les deux versions, relie les hreflang), `keyword` (ne
+  s'affiche pas), `faq` optionnel (liste de `q` / `a`, rendue en page et en
+  JSON-LD), `draft` (faux par défaut).
+
+**Règle de publication** : un article n'existe (page, index, sitemap, RSS,
+`llms.txt`) que si `draft` est faux et `date` ≤ l'instant du build. Elle est
+écrite une fois, dans `src/lib/publication.js`, testée par `npm test`, et
+`scripts/indexnow.mjs` s'en sert aussi. Une date future est donc un
+programme : l'article attend, invisible, le premier build qui suit. Tant
+qu'une langue n'a aucun article publié, ni son index, ni le lien « Blog » de la
+nav et du pied ne sont générés.
+
+**Le workflow** `.github/workflows/publier.yml` reconstruit et déploie le site
+le mardi à 06:00 UTC (c'est ce build qui fait sortir l'article du jour), à la
+demande (`workflow_dispatch`) et à chaque push sur `main` qui touche
+`src/`, `public/`, `astro.config.mjs` ou `package*.json`. Comme `maj-site` du
+dépôt booklibre, il remet la démo (release `demo` de ce dépôt) et prend le
+`latest.json` de la dernière release publiée de booklibre, puis déploie avec
+`CLOUDFLARE_API_TOKEN` (absent : avertissement, job vert, rien déployé) et
+vérifie l'accueil, `/demo/`, `latest.json` et `sitemap.xml`.
+
+**IndexNow** : la clé est dans `scripts/indexnow.mjs` et dans
+`public/ec3de19bab878dbe0f1afc24656b1d46.txt` (la clé n'est pas un secret, le
+fichier prouve qu'on possède le site). Après un déploiement du mardi ou à la
+demande, le script annonce les articles datés des sept derniers jours et
+l'index de leur langue ; un push ordinaire n'appelle pas IndexNow.
+`node scripts/indexnow.mjs --essai` affiche sans envoyer.
+
+Pour essayer un article avant de le programmer : le poser avec une date
+passée, `npm run build`, regarder `dist/`, puis le retirer ou lui remettre sa
+vraie date.
 
 ## Les quatre bascules qui restent
 
