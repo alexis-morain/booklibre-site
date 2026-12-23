@@ -15,14 +15,21 @@ interface Bloc {
   body: string[];
 }
 
+interface Lien {
+  label: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   fr: Bloc;
   en: Bloc;
   indexee?: boolean;
+  /** Un lien sous chaque langue, vers la suite du sujet. */
+  suite?: { fr: Lien; en: Lien };
 }
 
-const { title, fr, en, indexee = false } = Astro.props;
+const { title, fr, en, indexee = false, suite } = Astro.props;
 const root = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -48,9 +55,11 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, "");
         <div class="hero">
           <h1>{fr.title}</h1>
           {fr.body.map((para) => <p class="lede">{para}</p>)}
+          {suite && <p><a href={suite.fr.href}>{suite.fr.label}</a></p>}
           <div lang="en" style="margin-top:3rem">
             <h2>{en.title}</h2>
             {en.body.map((para, i) => <p style={i === 0 ? "margin-top:1.2rem" : undefined}>{para}</p>)}
+            {suite && <p><a href={suite.en.href}>{suite.en.label}</a></p>}
           </div>
         </div>
       </div>

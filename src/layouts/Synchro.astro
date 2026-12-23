@@ -1,0 +1,83 @@
+---
+import { en, fr } from "../copy";
+import { synchro } from "../synchro";
+import Umami from "../components/Umami.astro";
+import Pied from "../components/Pied.astro";
+import "../styles/global.css";
+
+// Les pages légales de la synchronisation, une par langue : confidentialité,
+// conditions, signalement, différence avec l'aperçu. Le texte vit dans
+// `src/synchro.ts`.
+interface Props {
+  lang: "en" | "fr";
+}
+
+const { lang } = Astro.props;
+const copy = lang === "fr" ? fr : en;
+const t = synchro[lang];
+const autre = lang === "fr" ? "en" : "fr";
+const canonical = new URL(t.path, Astro.site).href;
+const alt = new URL(synchro[autre].path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title} · Booklibre</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={autre} href={alt} />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/social.png", Astro.site).href} />
+    <Umami />
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <a class="mark" href={lang === "fr" ? "/fr/" : "/"}><i aria-hidden="true"></i>Booklibre</a>
+        <nav aria-label="Sections">
+          <a class="lang" href={synchro[autre].path} hreflang={autre} title={copy.altTitle}>{copy.altLabel}</a>
+        </nav>
+      </header>
+    </div>
+
+    <main id="main">
+      <div class="wrap">
+        <div class="hero">
+          <h1>{t.title}</h1>
+          {t.chapeau.map((p) => <p class="lede">{p}</p>)}
+          <div class="prose">
+            <ul>
+              {t.parties.map((p) => <li><a href={`#${p.id}`}>{p.titre}</a></li>)}
+            </ul>
+            {
+              t.parties.map((p) => (
+                <section style="padding:0">
+                  <h2 id={p.id}>{p.titre}</h2>
+                  {p.blocs.map((b) => (
+                    <Fragment>
+                      {b.titre && <h3>{b.titre}</h3>}
+                      {b.corps?.map((c) => <p>{c}</p>)}
+                      {b.liste && <ul>{b.liste.map((l) => <li>{l}</li>)}</ul>}
+                    </Fragment>
+                  ))}
+                </section>
+              ))
+            }
+          </div>
+          <p class="caption">{t.version}</p>
+        </div>
+      </div>
+    </main>
+
+    <Pied copy={copy} />
+  </body>
+</html>

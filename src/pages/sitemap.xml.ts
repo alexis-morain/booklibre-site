@@ -19,6 +19,8 @@ export const GET: APIRoute = async () => {
     { path: "/privacy/" },
     { path: "/terms/" },
     { path: "/legal/" },
+    { path: "/sync/", alternates: { en: "/sync/", fr: "/fr/synchronisation/" } },
+    { path: "/fr/synchronisation/", alternates: { en: "/sync/", fr: "/fr/synchronisation/" } },
     { path: "/support/", alternates: { en: "/support/", fr: "/fr/soutenir/" } },
     { path: "/fr/soutenir/", alternates: { en: "/support/", fr: "/fr/soutenir/" } },
   ];
