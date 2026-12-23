@@ -2,26 +2,29 @@
 import "../styles/global.css";
 import Umami from "../components/Umami.astro";
 
-// Les conditions de vente : un texte long, découpé en articles, en français
-// seul (la vente par Booklibre n'est ouverte qu'en France), puis un résumé et
-// l'article Peecho en anglais. Même habit que `Retour`, avec
-// un titre par article, parce qu'un acheteur cherche « rétractation » ou
-// « garantie » et doit le trouver d'un coup d'œil.
+// Les conditions : un texte découpé en articles, en français puis en anglais,
+// à une seule adresse. Même habit que `Retour`, avec un titre par article,
+// parce qu'un acheteur cherche « remboursement » et doit le trouver d'un coup
+// d'œil.
 
 interface Article {
   titre: string;
   corps: string[];
 }
 
-interface Props {
-  title: string;
+interface Texte {
   h1: string;
   chapeau: string;
   articles: Article[];
-  en: string[];
 }
 
-const { title, h1, chapeau, articles, en } = Astro.props;
+interface Props {
+  title: string;
+  fr: Texte;
+  en: Texte;
+}
+
+const { title, fr, en } = Astro.props;
 const root = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -45,10 +48,10 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, "");
     <main id="main">
       <div class="wrap">
         <div class="hero">
-          <h1>{h1}</h1>
-          <p class="lede">{chapeau}</p>
+          <h1>{fr.h1}</h1>
+          <p class="lede">{fr.chapeau}</p>
           {
-            articles.map((a, i) => (
+            fr.articles.map((a, i) => (
               <section style="margin-top:2.4rem">
                 <h2 id={`article-${i + 1}`}>{`${i + 1}. ${a.titre}`}</h2>
                 {a.corps.map((para, j) => (
@@ -57,8 +60,19 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, "");
               </section>
             ))
           }
-          <div lang="en" style="margin-top:3rem">
-            {en.map((para) => <p>{para}</p>)}
+          <div lang="en" style="margin-top:4rem">
+            <h2>{en.h1}</h2>
+            <p style="margin-top:0.8rem">{en.chapeau}</p>
+            {
+              en.articles.map((a, i) => (
+                <section style="margin-top:2.4rem">
+                  <h3 id={`en-article-${i + 1}`}>{`${i + 1}. ${a.titre}`}</h3>
+                  {a.corps.map((para, j) => (
+                    <p style={j === 0 ? "margin-top:0.8rem" : undefined}>{para}</p>
+                  ))}
+                </section>
+              ))
+            }
           </div>
         </div>
       </div>

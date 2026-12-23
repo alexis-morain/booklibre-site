@@ -1,14 +1,9 @@
 ---
 import "../styles/global.css";
 
-// The two pages Stripe sends a buyer back to once the payment page closes. The
-// relay does not know the app's language, so each page says it twice, French
-// first. They are linked from nowhere and stay out of the index for good: they
-// only make sense to someone who just left Stripe's page.
-//
-// The privacy page uses the same shape, both languages on one page, because
-// the app links to one address whatever its language. It is public, so it
-// asks to be indexed (`indexee`).
+// A short page that says the same thing twice, French first, because the app
+// links to one address whatever its language: privacy, legal notice. A page
+// stays out of the index unless it asks for it (`indexee`).
 
 interface Bloc {
   title: string;
