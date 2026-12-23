@@ -44,10 +44,12 @@ export const synchro: { fr: Page; en: Page } = {
             titre: "Ce qui part sur nos serveurs",
             liste: [
               "Vos photos d’origine, telles quelles. Elles gardent leurs métadonnées EXIF : date, appareil et, si votre téléphone l’a enregistrée, la position GPS de la prise de vue.",
-              "Vos albums : mise en page, titres, légendes, dates et lieux.",
-              "Votre adresse e-mail, votre langue, les dates de création du compte et de dernière synchronisation, la version des conditions que vous avez acceptée.",
+              "Vos albums : mise en page, titres, légendes, dates, lieux, noms des fichiers photo, et l’appareil qui a envoyé chaque version.",
+              "Votre adresse e-mail, votre langue, les dates de création du compte et de dernière synchronisation, la version des conditions que vous avez acceptée et la date de cet accord.",
+              "Les dates des rappels envoyés avant un effacement et, si le compte est suspendu, la date et le motif.",
+              "L’empreinte et la taille de chaque photo, pour ne pas l’envoyer deux fois et vérifier qu’elle est arrivée entière.",
               "Le nom et le système de chaque appareil connecté, et les dates de ses connexions.",
-              "Pour limiter les abus, des compteurs de demandes par adresse IP et par adresse e-mail. Ni l’une ni l’autre n’y figure en clair : nous gardons une empreinte, qui change chaque jour.",
+              "Pour limiter les abus, des compteurs de demandes par compte, par adresse IP et par adresse e-mail. Aucune de ces adresses n’y figure en clair : nous gardons une empreinte, qui change chaque jour.",
             ],
           },
           {
@@ -73,11 +75,11 @@ export const synchro: { fr: Page; en: Page } = {
           {
             titre: "Combien de temps",
             liste: [
-              "La copie de vos albums : tant que vous synchronisez. Après 6 mois (180 jours) sans synchronisation, elle est effacée. Un e-mail vous prévient 30 jours avant, un autre 7 jours avant. Si l’un des deux n’a pas pu partir, l’effacement attend.",
-              "Le compte vidé : supprimé 30 jours après cet effacement si aucun appareil ne s’est connecté entre-temps.",
-              "Une ancienne version d’un album, ou un album que vous supprimez : 30 jours. Une photo que plus aucune version ne cite reste encore 30 jours, soit environ 60 jours en tout.",
+              "La copie de vos albums : tant que vous synchronisez. Après 6 mois (180 jours) sans synchronisation, elle est effacée. Un e-mail vous prévient 30 jours avant, un autre 7 jours avant. Si l’un des deux n’a pas pu partir, l’effacement attend. Le lien « Garder ma copie » de ces e-mails la prolonge de 6 mois, sans synchroniser.",
+              "Le compte vidé : supprimé après 30 jours sans connexion d’un appareil.",
+              "Une ancienne version d’un album, ou un album que vous supprimez : 30 jours. Un album garde 100 versions au plus ; au-delà, les plus anciennes partent plus tôt. Une photo que plus aucune version ne cite reste encore 30 jours, soit environ 60 jours en tout.",
               "La connexion d’un appareil : 90 jours sans l’utiliser, un an au plus.",
-              "Un code de connexion : valable 10 minutes. L’adresse saisie est effacée avec lui, au plus tard le lendemain, si aucun compte n’a été créé.",
+              "Un code de connexion : valable 10 minutes. L’adresse saisie est effacée avec lui, au plus tard le lendemain, si aucun compte n’a été créé ; les sauvegardes automatiques de la base la gardent 30 jours de plus.",
               "Les compteurs contre les abus : de 2 à 3 jours.",
             ],
           },
@@ -103,7 +105,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             titre: "Le service",
             corps: [
-              "La synchronisation est fournie gratuitement par Alexis Morain (coordonnées ci-dessus). Chaque compte dispose de 5 Go, de 200 albums et de 100 Mo par photo. Quand la place manque, les nouveaux envois sont refusés et ce qui est déjà en ligne reste. Le service a aussi une capacité totale : si elle est atteinte, il peut refuser de nouvelles photos.",
+              "La synchronisation est fournie gratuitement par Alexis Morain (coordonnées ci-dessus). Chaque compte dispose de 5 Go, de 200 albums et de 100 Mo par photo. Les anciennes versions et les photos en attente d’effacement comptent dans les 5 Go. Quand la place manque, les nouveaux envois sont refusés et ce qui est déjà en ligne reste. Le service a aussi une capacité totale : si elle est atteinte, il peut refuser de nouveaux envois.",
             ],
           },
           {
@@ -115,7 +117,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             titre: "Votre compte",
             corps: [
-              "Le compte s’ouvre avec votre adresse e-mail. Ne donnez à personne les codes que vous recevez : ils donnent accès à vos albums. Un e-mail vous prévient quand un nouvel appareil se connecte.",
+              "Le compte s’ouvre avec votre adresse e-mail. Ne donnez à personne les codes que vous recevez : ils donnent accès à vos albums. Un e-mail vous prévient en général quand un nouvel appareil se connecte, mais il peut manquer si trop d’e-mails sont partis ce jour-là.",
             ],
           },
           {
@@ -160,7 +162,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             corps: ["Ce sont deux services séparés. Activer l’un n’active pas l’autre."],
             liste: [
-              "La synchronisation est privée : seuls vos appareils connectés y ont accès. Elle garde vos photos d’origine, métadonnées comprises, et demande un compte.",
+              "La synchronisation est privée : elle n’a ni lien ni page publique, et vos albums ne vont qu’à vos appareils connectés. Elle garde vos photos d’origine, métadonnées comprises, et demande un compte.",
               "L’aperçu se montre : toute personne qui a le lien voit les planches de l’album. Il ne contient que des images des pages, sans métadonnées. Il ne demande pas de compte et s’efface 30 jours après sa dernière mise à jour.",
             ],
           },
@@ -193,10 +195,12 @@ export const synchro: { fr: Page; en: Page } = {
             titre: "What goes to our servers",
             liste: [
               "Your original photos, as they are. They keep their EXIF metadata: date, camera and, if your phone recorded it, the GPS position where the photo was taken.",
-              "Your albums: layout, titles, captions, dates and places.",
-              "Your e-mail address, your language, the dates the account was created and last synced, the version of the terms you accepted.",
+              "Your albums: layout, titles, captions, dates, places, photo file names, and the device that sent each version.",
+              "Your e-mail address, your language, the dates the account was created and last synced, the version of the terms you accepted and when.",
+              "The dates of the reminders sent before an erasure and, if the account is suspended, the date and the reason.",
+              "The hash and size of each photo, so it is not sent twice and to check it arrived whole.",
               "The name and system of each connected device, and the dates it connected.",
-              "To limit abuse, counts of requests per IP address and per e-mail address. Neither is stored in clear: we keep a hash, which changes every day.",
+              "To limit abuse, counts of requests per account, per IP address and per e-mail address. Neither address is stored in clear: we keep a hash, which changes every day.",
             ],
           },
           {
@@ -222,11 +226,11 @@ export const synchro: { fr: Page; en: Page } = {
           {
             titre: "For how long",
             liste: [
-              "The copy of your albums: as long as you sync. After 6 months (180 days) without a sync, it is erased. One e-mail warns you 30 days before, another 7 days before. If either could not be sent, the erasure waits.",
-              "The emptied account: deleted 30 days after that erasure if no device has connected in between.",
-              "An older version of an album, or an album you delete: 30 days. A photo that no version uses any more stays another 30 days, so about 60 days in all.",
+              "The copy of your albums: as long as you sync. After 6 months (180 days) without a sync, it is erased. One e-mail warns you 30 days before, another 7 days before. If either could not be sent, the erasure waits. The “Keep my copy” link in those e-mails extends it by 6 months, without a sync.",
+              "The emptied account: deleted after 30 days without a device connecting.",
+              "An older version of an album, or an album you delete: 30 days. An album keeps 100 versions at most; beyond that, the oldest go sooner. A photo that no version uses any more stays another 30 days, so about 60 days in all.",
               "A device’s sign-in: 90 days without use, one year at most.",
-              "A sign-in code: valid 10 minutes. The address you typed is erased with it, by the next day at the latest, if no account was created.",
+              "A sign-in code: valid 10 minutes. The address you typed is erased with it, by the next day at the latest, if no account was created; the automatic backups of the database keep it 30 more days.",
               "The counts against abuse: 2 to 3 days.",
             ],
           },
@@ -252,7 +256,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             titre: "The service",
             corps: [
-              "Sync is provided free of charge by Alexis Morain (contact details above). Each account gets 5 GB, 200 albums and 100 MB per photo. When space runs out, new uploads are refused and what is already online stays. The service also has a total capacity: once it is reached, new photos may be refused.",
+              "Sync is provided free of charge by Alexis Morain (contact details above). Each account gets 5 GB, 200 albums and 100 MB per photo. Older versions and photos waiting to be erased count towards the 5 GB. When space runs out, new uploads are refused and what is already online stays. The service also has a total capacity: once it is reached, new uploads may be refused.",
             ],
           },
           {
@@ -264,7 +268,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             titre: "Your account",
             corps: [
-              "The account opens with your e-mail address. Give nobody the codes you receive: they open your albums. An e-mail tells you when a new device connects.",
+              "The account opens with your e-mail address. Give nobody the codes you receive: they open your albums. An e-mail usually tells you when a new device connects, but it may be missing if too many e-mails went out that day.",
             ],
           },
           {
@@ -309,7 +313,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             corps: ["These are two separate services. Turning one on does not turn on the other."],
             liste: [
-              "Sync is private: only your connected devices can reach it. It keeps your original photos, metadata included, and needs an account.",
+              "Sync is private: it has no link and no public page, and your albums only go to your connected devices. It keeps your original photos, metadata included, and needs an account.",
               "The preview is made to be shown: anyone with the link sees the album’s spreads. It holds only images of the pages, without metadata. It needs no account and is deleted 30 days after its last update.",
             ],
           },
