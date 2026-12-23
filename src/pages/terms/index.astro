@@ -12,7 +12,7 @@ import Conditions from "../../layouts/Conditions.astro";
 <Conditions
   title="Conditions de vente · Booklibre"
   h1="Conditions générales de vente"
-  chapeau="Elles s’appliquent aux albums photo imprimés que vous commandez et payez depuis l’application Booklibre, et, à l’article 11, au service gratuit d’aperçu partageable. Le logiciel et l’export PDF restent gratuits et ne sont pas concernés : vous pouvez toujours imprimer votre fichier où vous voulez."
+  chapeau="Elles s’appliquent aux albums photo imprimés que vous commandez depuis l’application Booklibre et payez sur la page de Stripe, et, à l’article 11, au service gratuit d’aperçu partageable. Si l’écran de commande indique que l’album est vendu par Peecho, le vendeur est Peecho et ses conditions s’appliquent : lisez l’article 12. Le logiciel et l’export PDF restent gratuits et ne sont pas concernés : vous pouvez toujours imprimer votre fichier où vous voulez."
   articles={[
     {
       titre: "Le vendeur",
@@ -98,12 +98,33 @@ import Conditions from "../../layouts/Conditions.astro";
       ],
     },
     {
+      titre: "Les albums vendus par Peecho",
+      corps: [
+        "Quand l’écran de commande indique que l’album est vendu et livré par Peecho, les articles 1 à 10 ne s’appliquent pas. Vous achetez à Peecho, pas à Booklibre. Vous payez sur sa page et vous y acceptez ses conditions : https://www.peecho.com/buyer-terms-conditions. Elles désignent comme vendeur Peecho B.V., inscrite au registre du commerce néerlandais sous le numéro 34366667.",
+        "Peecho encaisse le paiement, établit la facture, fait imprimer et livrer l’album, et rembourse s’il y a lieu. Le prix affiché dans l’application est une estimation : c’est le total de la page de Peecho qui compte. Booklibre n’encaisse rien. Peecho lui verse une marge, comprise dans le prix.",
+        "Ses conditions, dans leur version du 2 décembre 2022, prévoient qu’il n’y a pas de droit de rétractation, l’album étant fabriqué pour vous, et qu’un défaut se signale avec des photos dans le mois qui suit la réception. L’application ne peut pas annuler une commande payée chez Peecho. Abandonner dans l’application ne ferme pas la page de paiement, qui reste payable jusqu’à son expiration, au bout de 24 heures.",
+        "Pour la commande, la livraison, un défaut, une facture, un remboursement ou les garanties légales, écrivez au vendeur : support@peecho.com. Pour l’application ou le fichier qu’elle prépare : orders@booklibre.app.",
+        "Booklibre prépare le PDF de l’album, le garde sur son relais et ne laisse Peecho le lire qu’une fois le livre payé. Seuls le texte du dos et sa couleur partent chez Peecho plus tôt, à l’ouverture de la page de paiement. Le détail et les durées sont sur la page Confidentialité.",
+        "Vous composez l’album vous-même et vous garantissez avoir le droit d’imprimer ces photos et ces textes. Les contenus interdits à l’article 11 le sont aussi ici. Un contenu illicite se signale à security@booklibre.app : Booklibre peut retirer le fichier de son relais et demander à Peecho d’arrêter la commande.",
+        "Une commande payée sur la page de Stripe reste soumise aux articles 1 à 10, même après l’arrivée de Peecho.",
+      ],
+    },
+    {
       titre: "Un litige",
       corps: [
-        "Écrivez d’abord au vendeur : la plupart des problèmes se règlent par une réimpression.",
-        "Ces conditions sont soumises au droit français. Version du 28 novembre 2026.",
+        "Pour un album payé sur la page de Stripe, écrivez d’abord au vendeur : la plupart des problèmes se règlent par une réimpression. Pour un album vendu par Peecho, le vendeur est Peecho (article 12).",
+        "Ces conditions sont soumises au droit français. Version du 23 décembre 2026.",
       ],
     },
   ]}
-  en="These terms govern printed albums ordered and paid for from the Booklibre app. Ordering is open in France only, so they are written in French. The software and the PDF export stay free and are not covered. Article 11 also sets the rules for the free shareable preview: you may only publish what you have the right to publish (nothing illegal, nothing sexual involving minors, nothing that harms others’ privacy, no hate or harassment); a preview is deleted 30 days after its last update and is not a backup; you can delete it at any time, which does not remove copies already made; Booklibre may remove any preview at any time, without notice, notably after a report. Report a preview with the “Report this preview” link on its page, which e-mails security@booklibre.app with the preview id."
+  en={[
+    "These terms govern printed albums ordered from the Booklibre app and paid for on Stripe’s page. Those orders are open in France only, so the terms are written in French. The software and the PDF export stay free and are not covered. Article 11 also sets the rules for the free shareable preview: you may only publish what you have the right to publish (nothing illegal, nothing sexual involving minors, nothing that harms others’ privacy, no hate or harassment); a preview is deleted 30 days after its last update and is not a backup; you can delete it at any time, which does not remove copies already made; Booklibre may remove any preview at any time, without notice, notably after a report. Report a preview with the “Report this preview” link on its page, which e-mails security@booklibre.app with the preview id.",
+    "Albums sold by Peecho (article 12). When the order screen says the album is sold and delivered by Peecho, articles 1 to 10 do not apply. You buy from Peecho, not from Booklibre. You pay on its page and accept its terms there: https://www.peecho.com/buyer-terms-conditions. They name the seller as Peecho B.V., registered with the Dutch trade register under number 34366667.",
+    "Peecho takes the payment, issues the invoice, has the album printed and delivered, and refunds where due. The price shown in the app is an estimate: the total on Peecho’s page is the one that counts. Booklibre collects nothing. Peecho pays it a margin, included in the price.",
+    "Its terms, in their version of 2 December 2022, say there is no right of withdrawal, since the album is made for you, and that a flaw must be reported with photos within one month of receipt. The app cannot cancel an order paid at Peecho. Giving up in the app does not close the payment page, which can still be paid until it expires, after 24 hours.",
+    "For the order, delivery, a flaw, an invoice, a refund or your legal guarantees, write to the seller: support@peecho.com. For the app or the file it prepares: orders@booklibre.app.",
+    "Booklibre prepares the album’s PDF, keeps it on its relay and lets Peecho read it only once the book is paid for. Only the spine text and its colour reach Peecho earlier, when the payment page opens. The details and durations are on the Privacy page.",
+    "You compose the album yourself and warrant that you have the right to print these photos and texts. What article 11 forbids is forbidden here too. Report illegal content to security@booklibre.app: Booklibre may remove the file from its relay and ask Peecho to stop the order.",
+    "An order paid on Stripe’s page stays under articles 1 to 10, even after Peecho’s arrival.",
+  ]}
 />
