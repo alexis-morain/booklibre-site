@@ -46,9 +46,9 @@ export const synchro: { fr: Page; en: Page } = {
               "Vos photos d’origine, telles quelles. Elles gardent leurs métadonnées EXIF : date, appareil et, si votre téléphone l’a enregistrée, la position GPS de la prise de vue.",
               "Vos albums : mise en page, titres, légendes, dates, lieux, noms des fichiers photo, et l’appareil qui a envoyé chaque version.",
               "Votre adresse e-mail, votre langue, les dates de création du compte et de dernière synchronisation, la version des conditions que vous avez acceptée et la date de cet accord.",
-              "Les dates des rappels envoyés avant un effacement et, si le compte est suspendu, la date et le motif.",
+              "Les dates des rappels envoyés avant un effacement, l’empreinte des liens « Garder ma copie » qu’ils contiennent et, si le compte est suspendu, la date et le motif.",
               "L’empreinte et la taille de chaque photo, pour ne pas l’envoyer deux fois et vérifier qu’elle est arrivée entière.",
-              "Le nom et le système de chaque appareil connecté, et les dates de ses connexions.",
+              "Le nom et le système de chaque appareil connecté, et les dates de ses connexions. Après une déconnexion, le compte n’en garde que la date.",
               "Pour limiter les abus, des compteurs de demandes par compte, par adresse IP et par adresse e-mail. Aucune de ces adresses n’y figure en clair : nous gardons une empreinte, qui change chaque jour.",
             ],
           },
@@ -162,7 +162,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             corps: ["Ce sont deux services séparés. Activer l’un n’active pas l’autre."],
             liste: [
-              "La synchronisation est privée : elle n’a ni lien ni page publique, et vos albums ne vont qu’à vos appareils connectés. Elle garde vos photos d’origine, métadonnées comprises, et demande un compte.",
+              "La synchronisation est privée : vos albums n’y ont ni lien ni page publique, et ne vont qu’à vos appareils connectés. Elle garde vos photos d’origine, métadonnées comprises, et demande un compte.",
               "L’aperçu se montre : toute personne qui a le lien voit les planches de l’album. Il ne contient que des images des pages, sans métadonnées. Il ne demande pas de compte et s’efface 30 jours après sa dernière mise à jour.",
             ],
           },
@@ -197,9 +197,9 @@ export const synchro: { fr: Page; en: Page } = {
               "Your original photos, as they are. They keep their EXIF metadata: date, camera and, if your phone recorded it, the GPS position where the photo was taken.",
               "Your albums: layout, titles, captions, dates, places, photo file names, and the device that sent each version.",
               "Your e-mail address, your language, the dates the account was created and last synced, the version of the terms you accepted and when.",
-              "The dates of the reminders sent before an erasure and, if the account is suspended, the date and the reason.",
+              "The dates of the reminders sent before an erasure, a hash of the “Keep my copy” links they contain and, if the account is suspended, the date and the reason.",
               "The hash and size of each photo, so it is not sent twice and to check it arrived whole.",
-              "The name and system of each connected device, and the dates it connected.",
+              "The name and system of each connected device, and the dates it connected. After a sign-out, the account keeps only its date.",
               "To limit abuse, counts of requests per account, per IP address and per e-mail address. Neither address is stored in clear: we keep a hash, which changes every day.",
             ],
           },
@@ -313,7 +313,7 @@ export const synchro: { fr: Page; en: Page } = {
           {
             corps: ["These are two separate services. Turning one on does not turn on the other."],
             liste: [
-              "Sync is private: it has no link and no public page, and your albums only go to your connected devices. It keeps your original photos, metadata included, and needs an account.",
+              "Sync is private: your albums have no link and no public page, and only go to your connected devices. It keeps your original photos, metadata included, and needs an account.",
               "The preview is made to be shown: anyone with the link sees the album’s spreads. It holds only images of the pages, without metadata. It needs no account and is deleted 30 days after its last update.",
             ],
           },
