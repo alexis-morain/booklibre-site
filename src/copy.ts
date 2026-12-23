@@ -222,7 +222,7 @@ export const en: Copy = {
     title: "No account, no cloud, no telemetry, ever.",
     body: [
       "Your photographs stay on your machine. Pull the network cable and everything still works, the export included. At launch, Booklibre asks booklibre.app, then GitHub, whether a newer version exists; the question carries nothing of your photographs or your album, and Preferences turns it off.",
-      "Anything else happens only when you ask for it. If you ask what the printed book costs, the app sends our relay the country, the format and the page count. If you order it, the album goes to the relay as PDF. Peecho, which sells and delivers the book, can read it only once you have paid, and the relay deletes it within 30 days. The spine text reaches Peecho earlier, when the payment page opens. The privacy page lists every request.",
+      "Anything else happens only when you ask for it. If you ask what the printed book costs, the app sends our relay the country, the format, the finish and the page count. If you order it, the album goes to the relay as PDF. Peecho, which sells and delivers the book, can read it only once you have paid, and the relay deletes it within 30 days. The spine text, if there is one, reaches Peecho earlier, when the payment page opens. The privacy page lists every request.",
       "The album is a folder on your disk with a readable JSON file in it, which you can repair in a text editor. Your original photographs are read and never modified.",
       "Nothing here expires, reports on you, or holds a project hostage behind a login. The absence is the product.",
     ],
@@ -281,8 +281,8 @@ export const en: Copy = {
         a: "The release chain builds a Windows installer, but nobody has run the app on a real Windows machine yet, and HEIC, RAW and the Apple Photos import stay on macOS. Linux has no installer: it should build from source, but nobody has checked the app there yet.",
       },
       {
-        q: "CMYK, layflat, hard covers?",
-        a: "Not CMYK, not layflat. Colour space and binding live in the printer profile, so they arrive one profile at a time, when a real print shop asks for them. Hard covers, yes: the book you order from the app has one, and Peecho builds its spine.",
+        q: "CMYK, layflat, hard or soft covers?",
+        a: "Not CMYK: colour space lives in the printer profile, and it will arrive when a real print shop asks for it. For the cover and the binding, the app shows the finishes you can order for your album’s size, page count and delivery country.",
       },
     ],
   },
@@ -421,7 +421,7 @@ export const fr: Copy = {
     title: "Aucun compte, aucun cloud, aucune télémétrie, jamais.",
     body: [
       "Vos photos restent sur votre machine. Débranchez le réseau, tout continue de fonctionner, export compris. Au lancement, Booklibre demande à booklibre.app, puis à GitHub, s’il existe une version plus récente ; la question n’emporte rien de vos photos ni de votre album, et les Préférences la coupent.",
-      "Le reste n’arrive que si vous le demandez. Si vous demandez le prix du livre imprimé, l’app envoie à notre relais le pays, le format et le nombre de pages. Si vous le commandez, l’album part en PDF au relais. Peecho, qui vend et livre le livre, ne peut le lire qu’une fois payé, et le relais l’efface sous 30 jours. Le texte du dos lui parvient plus tôt, à l’ouverture de la page de paiement. La page de confidentialité liste chaque requête.",
+      "Le reste n’arrive que si vous le demandez. Si vous demandez le prix du livre imprimé, l’app envoie à notre relais le pays, le format, la finition et le nombre de pages. Si vous le commandez, l’album part en PDF au relais. Peecho, qui vend et livre le livre, ne peut le lire qu’une fois payé, et le relais l’efface sous 30 jours. Le texte du dos, s’il y en a un, lui parvient plus tôt, à l’ouverture de la page de paiement. La page de confidentialité liste chaque requête.",
       "L’album est un dossier sur votre disque avec un JSON lisible dedans, réparable dans un éditeur de texte. Vos photos d’origine sont lues et jamais modifiées.",
       "Rien ici n’expire, ne vous surveille, ni ne retient un projet derrière un identifiant. L’absence est le produit.",
     ],
@@ -480,8 +480,8 @@ export const fr: Copy = {
         a: "La chaîne de publication fabrique un installeur Windows, mais personne n’a encore lancé l’app sur une vraie machine Windows, et le HEIC, le RAW et l’import depuis Photos restent sur macOS. Linux n’a pas d’installeur : l’app devrait compiler depuis les sources, mais personne ne l’y a encore vérifiée.",
       },
       {
-        q: "CMJN, layflat, couverture rigide ?",
-        a: "Ni CMJN, ni layflat. L’espace colorimétrique et la reliure vivent dans le profil d’imprimeur, donc ils arrivent un profil à la fois, quand un vrai imprimeur les réclame. Couverture rigide, oui : le livre commandé depuis l’app en a une, et Peecho en fabrique le dos.",
+        q: "CMJN, layflat, couverture rigide ou souple ?",
+        a: "Pas de CMJN : l’espace colorimétrique vit dans le profil d’imprimeur, et il arrivera quand un vrai imprimeur le réclamera. Pour la couverture et la reliure, l’app affiche les finitions que vous pouvez commander selon le format de l’album, son nombre de pages et le pays de livraison.",
       },
     ],
   },
