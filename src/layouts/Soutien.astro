@@ -93,7 +93,9 @@ const home = lang === "fr" ? "/fr/" : "/";
     <title>{t.title} · Booklibre</title>
     <meta name="description" content={t.description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={lang === "en" ? "fr" : "en"} href={alt} />
+    <link rel="alternate" hreflang="x-default" href={lang === "en" ? canonical : alt} />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.title} />

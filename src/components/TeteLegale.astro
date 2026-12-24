@@ -1,0 +1,26 @@
+---
+// Ce que les pages légales disent aux moteurs et aux aperçus de lien. Une seule
+// adresse porte les deux langues, donc pas de hreflang.
+interface Props {
+  title: string;
+}
+
+const descriptions: Record<string, string> = {
+  "/privacy/": "Ce que Booklibre garde, envoie et efface : vos photos restent sur votre ordinateur, et chaque requête de l’app et du site est listée.",
+  "/terms/": "Les conditions de vente des albums photo imprimés commandés depuis Booklibre : prix, livraison, garanties, remboursement.",
+  "/legal/": "Éditeur, hébergeur, contact et signalement d’un contenu : les mentions légales du site Booklibre.",
+};
+
+const { title } = Astro.props;
+const description = descriptions[Astro.url.pathname];
+if (!description) throw new Error(`TeteLegale : pas de description pour ${Astro.url.pathname}`);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL("/social.png", Astro.site).href} />

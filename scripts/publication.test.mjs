@@ -56,3 +56,12 @@ test("le pied de page porte le crédit vers la page de création de site, sur ch
     assert.ok(!/nofollow/.test(m[1]), `${file} : le lien ne doit pas être nofollow`);
   }
 });
+
+test("la version affichée est celle du fichier de mise à jour de l'app", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const { version } = JSON.parse(readFileSync("public/latest.json", "utf8"));
+  for (const file of ["dist/index.html", "dist/fr/index.html"]) {
+    if (!existsSync(file)) continue;
+    assert.ok(readFileSync(file, "utf8").includes(`Booklibre ${version}</h2>`), `${file} : version périmée`);
+  }
+});

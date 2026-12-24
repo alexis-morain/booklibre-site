@@ -8,6 +8,8 @@
  * comments say which ones.
  */
 
+import maj from "../public/latest.json";
+
 export const config = {
   repo: "https://github.com/alexis-morain/booklibre",
   discussions: "https://github.com/alexis-morain/booklibre/discussions",
@@ -15,7 +17,9 @@ export const config = {
   /** Flip to true the day the first release carries binaries. It swaps the
    *  download block from "build it yourself" to real platform buttons. */
   released: true,
-  version: "1.3.0",
+  /** Lue dans le fichier de mise à jour de l’app, que le déploiement remplace
+   *  par celui de la dernière release : la page ne peut plus retarder. */
+  version: maj.version,
 };
 
 export interface Copy {

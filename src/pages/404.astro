@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+// Servie par Cloudflare (`not_found_handling`) pour toute adresse inconnue,
+// avec un vrai statut 404. Deux langues, puisque l'adresse n'en dit aucune.
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page introuvable · Booklibre</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta name="robots" content="noindex" />
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <a class="mark" href="/fr/"><i aria-hidden="true"></i>Booklibre</a>
+      </header>
+    </div>
+
+    <main id="main">
+      <div class="wrap">
+        <div class="hero">
+          <h1>Cette page n’existe pas.</h1>
+          <p class="lede">L’adresse est mal écrite, ou la page a été déplacée.</p>
+          <div class="actions"><a class="btn btn-lg" href="/fr/">Revenir à l’accueil</a></div>
+          <div lang="en" style="margin-top:3rem">
+            <h2>This page does not exist.</h2>
+            <p style="margin-top:1.2rem">The address is mistyped, or the page has moved.</p>
+            <p style="margin-top:1.2rem"><a href="/">Go to the home page</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
