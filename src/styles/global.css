@@ -801,13 +801,17 @@ details p {
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Cible tactile de 44 px sans changer la mise en page, comme le crédit. */
 .foot-links a {
+  display: inline-block;
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
   color: var(--muted);
 }
 
