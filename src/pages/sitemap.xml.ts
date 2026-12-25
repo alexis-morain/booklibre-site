@@ -1,7 +1,6 @@
 // Le plan du site, écrit à la main (pas d'intégration pour vingt lignes d'XML).
-// Y entrent les pages à indexer et les articles publiés ; /paid/,
-// /payment-cancelled/ et /demo/ n'y sont pas. Les pages statiques n'ont pas de
-// `lastmod` : une date de build mentirait, et un lastmod faux se paie en
+// Y entrent les pages à indexer et les articles publiés ; /demo/ n'y est pas.
+// Les pages statiques n'ont pas de `lastmod` : une date de build mentirait, et un lastmod faux se paie en
 // confiance auprès des moteurs.
 import type { APIRoute } from "astro";
 import { articles, articlePath, indexPath, absolute, translationOf, isoDay, type Lang } from "../lib/blog";

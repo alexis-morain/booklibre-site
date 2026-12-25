@@ -191,8 +191,8 @@ export const en: Copy = {
       "Nothing ever fails silently, least of all on the last screen of the journey.",
     ],
     profiles:
-      "In the app, Send prepares a folder for Cloudprinter, or writes one PDF without constraints for any other printer. The command line carries four profiles, and they disagree on almost every field: bleed, one file or two, colour space, who calculates the spine. That is exactly why a profile is data, and never a rule buried in the code.",
-    code: "booklibre --prevol --profil cloudprinter -o my-album",
+      "In the app, Order prepares the file Peecho prints from, and Send writes one PDF without constraints for any other printer. The command line carries four profiles, and they disagree on almost every field: bleed, one file or two, colour space, who calculates the spine. That is exactly why a profile is data, and never a rule buried in the code.",
+    code: "booklibre --prevol --profil generique -o my-album",
     checks: [
       { label: "Spread 12", value: "1 photo at 214 ppi", tone: "qual" },
       { label: "Spread 31", value: "face 2 % from the edge", tone: "qual" },
@@ -226,7 +226,7 @@ export const en: Copy = {
     title: "No account, no cloud, no telemetry, ever.",
     body: [
       "Your photographs stay on your machine. Pull the network cable and everything still works, the export included. At launch, Booklibre asks booklibre.app, then GitHub, whether a newer version exists; the question carries nothing of your photographs or your album, and Preferences turns it off.",
-      "Anything else happens only when you ask for it. If you choose to print through Booklibre, the app reads the price table. If you order the book, it sends the album’s two PDFs to our relay, which passes them to the printer and deletes them within 30 days. The privacy page lists every request.",
+      "Anything else happens only when you ask for it. If you ask what the printed book costs, the app sends our relay the country, the format, the finish and the page count. If you order it, the album goes to the relay as PDF. Peecho, which sells and delivers the book, is given it at the time of payment, not when the payment page is simply opened, and the relay deletes it within 30 days. The spine text, if there is one, reaches Peecho earlier, when the payment page opens. The privacy page lists every request.",
       "The album is a folder on your disk with a readable JSON file in it, which you can repair in a text editor. Your original photographs are read and never modified.",
       "Nothing here expires, reports on you, or holds a project hostage behind a login. The absence is the product.",
     ],
@@ -262,7 +262,7 @@ export const en: Copy = {
       },
       {
         q: "Do my photographs go into a cloud?",
-        a: "Only if you order the printed book from the app: its two PDFs then go to our relay and on to the printer, and are deleted within 30 days. Otherwise nothing leaves your machine. Booklibre works with the network switched off, and it will keep working the day this project stops being maintained.",
+        a: "Only if you order the printed book from the app: the album then goes to our relay as PDF, and on to Peecho, which sells the book, at the time of payment. The relay deletes it within 30 days; Peecho keeps its own copy for a while, as the privacy page explains. Otherwise nothing leaves your machine. Booklibre works with the network switched off, and it will keep working the day this project stops being maintained.",
       },
       {
         q: "Is this AI?",
@@ -278,15 +278,15 @@ export const en: Copy = {
       },
       {
         q: "How do you make money?",
-        a: "The software is free and stays free, and so does the full-resolution PDF export, offline and without an account. If you order the printed album from inside the app (France only for now), a small margin goes to the project. Nothing makes you: the PDF goes to whichever print shop you like.",
+        a: "The software is free and stays free, and so does the full-resolution PDF export, offline and without an account. If you order the printed album from inside the app (France only for now), Peecho sells it to you, takes the payment and pays the project a small margin, included in the price. Nothing makes you: the PDF goes to whichever print shop you like.",
       },
       {
         q: "Windows? Linux?",
         a: "The release chain builds a Windows installer, but nobody has run the app on a real Windows machine yet, and HEIC, RAW and the Apple Photos import stay on macOS. Linux has no installer: it should build from source, but nobody has checked the app there yet.",
       },
       {
-        q: "CMYK, layflat, hard covers?",
-        a: "Not CMYK, not layflat. Colour space and binding live in the printer profile, so they arrive one profile at a time, when a real print shop asks for them. The Cloudprinter profile already renders the flat cover sheet of its hardcover, spine included.",
+        q: "CMYK, layflat, hard or soft covers?",
+        a: "Not CMYK: colour space lives in the printer profile, and it will arrive when a real print shop asks for it. For the cover and the binding, the app shows the finishes you can order for your album’s size, page count and delivery country.",
       },
     ],
   },
@@ -300,7 +300,7 @@ export const en: Copy = {
       { label: "Discussions", href: config.discussions },
       { label: "Support", href: "/support/" },
       { label: "Privacy", href: "/privacy/" },
-      { label: "Terms of sale", href: "/terms/" },
+      { label: "Terms", href: "/terms/" },
       { label: "Legal notice", href: "/legal/" },
     ],
     legal: "GPL-3.0-or-later. Your photographs are yours, and so is the file.",
@@ -390,8 +390,8 @@ export const fr: Copy = {
       "Rien n’échoue jamais en silence, surtout pas au dernier écran du parcours.",
     ],
     profiles:
-      "Dans l’app, Envoi prépare un dossier pour Cloudprinter, ou écrit un seul PDF sans contrainte pour tout autre imprimeur. La ligne de commande porte quatre profils, et ils divergent sur presque chaque champ : fond perdu, un fichier ou deux, espace colorimétrique, qui calcule le dos. C’est exactement pour ça qu’un profil est une donnée, et jamais une règle enfouie dans le code.",
-    code: "booklibre --prevol --profil cloudprinter -o mon-album",
+      "Dans l’app, Commander prépare le fichier que Peecho imprime, et Envoi écrit un seul PDF sans contrainte pour tout autre imprimeur. La ligne de commande porte quatre profils, et ils divergent sur presque chaque champ : fond perdu, un fichier ou deux, espace colorimétrique, qui calcule le dos. C’est exactement pour ça qu’un profil est une donnée, et jamais une règle enfouie dans le code.",
+    code: "booklibre --prevol --profil generique -o mon-album",
     checks: [
       { label: "Planche 12", value: "1 photo à 214 ppi", tone: "qual" },
       { label: "Planche 31", value: "visage à 2 % du bord", tone: "qual" },
@@ -425,7 +425,7 @@ export const fr: Copy = {
     title: "Aucun compte, aucun cloud, aucune télémétrie, jamais.",
     body: [
       "Vos photos restent sur votre machine. Débranchez le réseau, tout continue de fonctionner, export compris. Au lancement, Booklibre demande à booklibre.app, puis à GitHub, s’il existe une version plus récente ; la question n’emporte rien de vos photos ni de votre album, et les Préférences la coupent.",
-      "Le reste n’arrive que si vous le demandez. Si vous choisissez d’imprimer par Booklibre, l’app lit la table des prix. Si vous commandez le livre, elle envoie les deux PDF de l’album à notre relais, qui les passe à l’imprimeur et les efface sous 30 jours. La page de confidentialité liste chaque requête.",
+      "Le reste n’arrive que si vous le demandez. Si vous demandez le prix du livre imprimé, l’app envoie à notre relais le pays, le format, la finition et le nombre de pages. Si vous le commandez, l’album part en PDF au relais. Peecho, qui vend et livre le livre, le reçoit au moment du paiement, pas à la simple ouverture de la page de paiement, et le relais l’efface sous 30 jours. Le texte du dos, s’il y en a un, lui parvient plus tôt, à l’ouverture de la page de paiement. La page de confidentialité liste chaque requête.",
       "L’album est un dossier sur votre disque avec un JSON lisible dedans, réparable dans un éditeur de texte. Vos photos d’origine sont lues et jamais modifiées.",
       "Rien ici n’expire, ne vous surveille, ni ne retient un projet derrière un identifiant. L’absence est le produit.",
     ],
@@ -461,7 +461,7 @@ export const fr: Copy = {
       },
       {
         q: "Mes photos partent dans un cloud ?",
-        a: "Seulement si vous commandez le livre imprimé depuis l’app : ses deux PDF partent alors à notre relais puis à l’imprimeur, et sont effacés sous 30 jours. Sinon, rien ne quitte votre machine. Booklibre fonctionne réseau coupé, et continuera de fonctionner le jour où ce projet cessera d’être maintenu.",
+        a: "Seulement si vous commandez le livre imprimé depuis l’app : l’album part alors en PDF à notre relais, puis chez Peecho, qui vend le livre, au moment du paiement. Le relais l’efface sous 30 jours ; Peecho garde sa copie un temps, la page de confidentialité le détaille. Sinon, rien ne quitte votre machine. Booklibre fonctionne réseau coupé, et continuera de fonctionner le jour où ce projet cessera d’être maintenu.",
       },
       {
         q: "C’est de l’IA ?",
@@ -477,15 +477,15 @@ export const fr: Copy = {
       },
       {
         q: "Vous gagnez de l’argent comment ?",
-        a: "Le logiciel est gratuit et le restera, l’export PDF pleine résolution aussi, hors ligne et sans compte. Si vous commandez l’album imprimé depuis l’app (en France pour l’instant), une petite marge revient au projet. Rien ne vous y oblige : le PDF part chez l’imprimeur de votre choix.",
+        a: "Le logiciel est gratuit et le restera, l’export PDF pleine résolution aussi, hors ligne et sans compte. Si vous commandez l’album imprimé depuis l’app (en France pour l’instant), c’est Peecho qui vous le vend, encaisse, et reverse au projet une petite marge, comprise dans le prix. Rien ne vous y oblige : le PDF part chez l’imprimeur de votre choix.",
       },
       {
         q: "Windows ? Linux ?",
         a: "La chaîne de publication fabrique un installeur Windows, mais personne n’a encore lancé l’app sur une vraie machine Windows, et le HEIC, le RAW et l’import depuis Photos restent sur macOS. Linux n’a pas d’installeur : l’app devrait compiler depuis les sources, mais personne ne l’y a encore vérifiée.",
       },
       {
-        q: "CMJN, layflat, couverture rigide ?",
-        a: "Ni CMJN, ni layflat. L’espace colorimétrique et la reliure vivent dans le profil d’imprimeur, donc ils arrivent un profil à la fois, quand un vrai imprimeur les réclame. Le profil Cloudprinter rend déjà la feuille à plat de sa couverture rigide, dos compris.",
+        q: "CMJN, layflat, couverture rigide ou souple ?",
+        a: "Pas de CMJN : l’espace colorimétrique vit dans le profil d’imprimeur, et il arrivera quand un vrai imprimeur le réclamera. Pour la couverture et la reliure, l’app affiche les finitions que vous pouvez commander selon le format de l’album, son nombre de pages et le pays de livraison.",
       },
     ],
   },
@@ -499,7 +499,7 @@ export const fr: Copy = {
       { label: "Discussions", href: config.discussions },
       { label: "Soutenir", href: "/fr/soutenir/" },
       { label: "Confidentialité", href: "/privacy/" },
-      { label: "Conditions de vente", href: "/terms/" },
+      { label: "Conditions", href: "/terms/" },
       { label: "Mentions légales", href: "/legal/" },
     ],
     legal: "GPL-3.0-or-later. Vos photos sont à vous, le fichier aussi.",
