@@ -14,14 +14,27 @@
   grid-template-columns: 13.5rem minmax(0, 1fr);
 }
 
+/* The masthead stays: the languages and the way home are never a scroll away. */
+.docs-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--ground);
+}
+
+.docs-head .masthead nav a[aria-current] {
+  color: var(--ink-strong);
+}
+
 /* ---- the plan ------------------------------------------------------------ */
 
 .docs-side,
 .docs-toc {
   position: sticky;
-  top: 0;
-  max-height: 100vh;
+  top: 4rem;
+  max-height: calc(100vh - 4rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.75rem 0 2.5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
@@ -85,12 +98,49 @@
   display: none;
 }
 
+/* The titles of the page, under its line in the plan, when there is no room
+   for a column of their own. */
+.docs-side .docs-ici {
+  display: none;
+  margin: 0.15rem 0 0.4rem;
+  border-left: 1px solid var(--line);
+}
+
+.docs-side nav .docs-ici a {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Where you are is a mark in the margin, not a bolder line: bold would wrap
+   the longest titles and make the list jump while you read. */
+.docs-toc ul {
+  border-left: 1px solid var(--line);
+}
+
+.docs-toc li a {
+  margin-left: -1px;
+  padding-left: 0.85rem;
+  border-left: 2px solid transparent;
+}
+
+.docs-side nav .docs-ici a {
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+}
+
+.docs-toc a[aria-current],
+.docs-side nav .docs-ici a[aria-current] {
+  border-left-color: var(--ink-strong);
+  color: var(--ink-strong);
+}
+
 .docs-toc li a {
   font-size: 0.85rem;
 }
 
 .docs-toc .is-sub a {
-  padding-left: 0.85rem;
+  padding-left: 1.6rem;
 }
 
 /* ---- the search ---------------------------------------------------------- */
@@ -207,11 +257,11 @@
   font-size: 1.5rem;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .docs-main .prose h3 {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .docs-main .prose h2 + h3 {
@@ -450,6 +500,10 @@
   .docs-toc {
     display: none;
   }
+
+  .docs-side .docs-ici {
+    display: block;
+  }
 }
 
 @media (max-width: 60rem) {
@@ -458,39 +512,68 @@
     display: block;
   }
 
-  .docs-side {
+  /* Here it is the plan that stays, one line high, and the masthead goes. */
+  .docs-head {
     position: static;
-    max-height: none;
-    overflow: visible;
-    margin: 0;
-    padding: 1.25rem 0 0;
+  }
+
+  .docs-side {
+    display: contents;
   }
 
   .docs-search {
-    margin-bottom: 0.75rem;
+    margin: 1.25rem 0 0.75rem;
   }
 
   .docs-menu {
-    border: 1px solid var(--line);
-    border-radius: var(--r-ctl);
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    margin: 0 calc(-1 * var(--gutter));
+    border-block: 1px solid var(--line);
+    background: var(--ground);
   }
 
   .docs-menu summary {
-    display: list-item;
-    padding: 0.65rem 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 var(--gutter);
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink-strong);
     cursor: pointer;
   }
 
-  .docs-menu nav {
-    padding: 0 0.9rem 1rem;
+  .docs-menu summary::before {
+    margin: 0;
   }
 
-  .docs-side li a {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+  .docs-menu summary:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .docs-menu nav {
+    padding: 0.75rem var(--gutter) 1.5rem;
+  }
+
+  .docs-menu.is-js nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--haut, 3rem));
+    max-height: calc(100dvh - var(--haut, 3rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-block: 1px solid var(--line);
+    background: var(--ground);
+    box-shadow: var(--sheet);
+  }
+
+  .docs-side nav li a,
+  .docs-side nav .docs-ici a {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
   }
 
   .docs-main {

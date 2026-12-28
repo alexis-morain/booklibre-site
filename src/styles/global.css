@@ -241,6 +241,7 @@ strong {
 }
 
 .masthead nav a {
+  padding-block: 0.7rem;
   color: var(--muted);
   text-decoration: none;
 }
@@ -250,7 +251,7 @@ strong {
 }
 
 @media (max-width: 52rem) {
-  .masthead nav a:not(.lang) {
+  .masthead nav a:not(.lang, .keep) {
     display: none;
   }
 }

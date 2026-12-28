@@ -136,7 +136,7 @@ if (article) {
       <header class="masthead">
         <a class="mark" href={`${prefix(lang)}/`}><i aria-hidden="true"></i>Booklibre</a>
         <nav aria-label="Sections">
-          <a href={docsPath(lang)}>{uiDocs[lang].docs}</a>
+          <a class="keep" href={docsPath(lang)}>{uiDocs[lang].docs}</a>
           <a href={indexPath(lang)} aria-current={article ? undefined : "page"}>{t.blog}</a>
           <a class="lang" href={altHref} title={lang === "fr" ? "Read this in English" : "Lire en français"} hreflang={other}>
             {lang === "fr" ? "English" : "Français"}

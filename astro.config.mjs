@@ -9,6 +9,8 @@ import { defineConfig } from "astro/config";
 // static assets (`wrangler.jsonc`, `npm run deploy`). The old GitHub Pages
 // address answers from the separate `alexis-morain/colophon-site` repo.
 export default defineConfig({
+  // Les liens marqués `data-astro-prefetch` (la documentation) se chargent au survol.
+  prefetch: true,
   site: "https://booklibre.app",
   base: "/",
   trailingSlash: "always",

@@ -100,11 +100,11 @@ const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/mai
   <body>
     <a class="skip" href="#main">{b.skip}</a>
 
-    <div class="wrap">
+    <div class="wrap docs-head">
       <header class="masthead">
         <a class="mark" href={`${prefix(lang)}/`}><i aria-hidden="true"></i>Booklibre</a>
         <nav aria-label="Sections">
-          <a href={docsPath(lang)} aria-current={page ? "true" : "page"}>{t.docs}</a>
+          <a class="keep" href={docsPath(lang)} aria-current={page ? "true" : "page"}>{t.docs}</a>
           {hasBlog && <a href={indexPath(lang)}>{b.blog}</a>}
           <a class="lang" href={altPath} title={lang === "fr" ? "Read this in English" : "Lire en français"} hreflang={other}>
             {lang === "fr" ? "English" : "Français"}
@@ -130,7 +130,14 @@ const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/mai
                 <p class="docs-group">{r.titre}</p>
                 <ul>
                   {r.pages.map((p) => (
-                    <li><a href={pagePath(p)} aria-current={p.id === page?.id ? "page" : undefined}>{menuDoc(p)}</a></li>
+                    <li>
+                      <a href={pagePath(p)} aria-current={p.id === page?.id ? "page" : undefined} data-astro-prefetch>{menuDoc(p)}</a>
+                      {p.id === page?.id && titres.length > 1 && (
+                        <ul class="docs-ici" aria-label={t.toc}>
+                          {titres.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                        </ul>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </>
@@ -166,7 +173,7 @@ const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/mai
                 <ul>
                   {r.pages.map((p) => (
                     <li>
-                      <a href={pagePath(p)}>{p.data.title}</a>
+                      <a href={pagePath(p)} data-astro-prefetch>{p.data.title}</a>
                       <p>{p.data.description}</p>
                     </li>
                   ))}
@@ -178,8 +185,8 @@ const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/mai
 
         {page && (
           <nav class="docs-next" aria-label={`${t.prev}, ${t.next}`}>
-            {avant && <a href={pagePath(avant)} rel="prev"><span>{t.prev}</span>{avant.data.title}</a>}
-            {apres && <a class="is-next" href={pagePath(apres)} rel="next"><span>{t.next}</span>{apres.data.title}</a>}
+            {avant && <a href={pagePath(avant)} rel="prev" data-astro-prefetch><span>{t.prev}</span>{avant.data.title}</a>}
+            {apres && <a class="is-next" href={pagePath(apres)} rel="next" data-astro-prefetch><span>{t.next}</span>{apres.data.title}</a>}
           </nav>
         )}
         <p class="docs-foot">
@@ -209,9 +216,87 @@ const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/mai
       const plier = () => (menu.open = !etroit.matches);
       plier();
       etroit.addEventListener("change", plier);
-      const ici = menu.querySelector('[aria-current="page"]');
+      menu.classList.add("is-js");
+
+      // Avant le premier affichage, sinon le plan descend d’un cran sous les yeux.
+      document.querySelector(".docs-search").hidden = false;
+
+      // Fait défiler une colonne, jamais la page, et seulement si `el` en sort.
+      const montrer = (boite, el) => {
+        const b = boite.getBoundingClientRect();
+        const e = el.getBoundingClientRect();
+        if (e.top < b.top + 24 || e.bottom > b.bottom - 24) boite.scrollTop += e.top - b.top - b.height / 2;
+      };
+
+      // Le plan reste où on l'a laissé d'une page à l'autre.
       const cote = document.querySelector(".docs-side");
-      if (ici && !etroit.matches) cote.scrollTop = ici.offsetTop - cote.clientHeight / 2;
+      const nav = menu.querySelector("nav");
+      const ici = menu.querySelector('[aria-current="page"]');
+      if (!etroit.matches) {
+        try {
+          cote.scrollTop = Number(sessionStorage.getItem("docs-plan")) || 0;
+        } catch {}
+        if (ici) montrer(cote, ici);
+      }
+      addEventListener("pagehide", () => {
+        try {
+          if (!etroit.matches) sessionStorage.setItem("docs-plan", String(cote.scrollTop));
+        } catch {}
+      });
+
+      // Sur un petit écran, le plan est un panneau posé sur la page.
+      const fermer = () => etroit.matches && (menu.open = false);
+      menu.addEventListener("toggle", () => {
+        if (!menu.open || !etroit.matches) return;
+        nav.style.setProperty("--haut", `${menu.getBoundingClientRect().bottom}px`);
+        if (ici) montrer(nav, ici);
+      });
+      nav.addEventListener("click", (e) => e.target.closest("a") && fermer());
+      document.addEventListener("click", (e) => !menu.contains(e.target) && fermer());
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !etroit.matches || !menu.open) return;
+        fermer();
+        menu.querySelector("summary").focus();
+      });
+
+      // Le titre qu'on est en train de lire, marqué dans « Sur cette page ».
+      const toc = document.querySelector(".docs-toc");
+      const liens = [...document.querySelectorAll(".docs-toc a, .docs-ici a")];
+      const titres = [...document.querySelectorAll(".prose h2[id], .prose h3[id]")];
+      let lu;
+      const suivre = () => {
+        const bas = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        const visible = (h) => h.getBoundingClientRect().top < innerHeight && h.getBoundingClientRect().top > 0;
+        const cible = titres.find((h) => `#${encodeURIComponent(h.id)}` === location.hash || `#${h.id}` === location.hash);
+        // En bas de page, les derniers titres n'atteignent plus le haut de l'écran.
+        const h = bas ? (cible && visible(cible) ? cible : titres.at(-1)) : titres.findLast((x) => x.getBoundingClientRect().top < 130);
+        if (h === lu) return;
+        lu = h;
+        // Le menu n'a que les h2 : un h3 y marque le h2 qui le contient.
+        const h2 = h && titres.slice(0, titres.indexOf(h) + 1).findLast((x) => x.tagName === "H2");
+        for (const a of liens) {
+          const id = decodeURIComponent(a.hash.slice(1));
+          const actif = id === (a.closest(".docs-ici") ? h2?.id : h?.id);
+          if (actif) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+          if (actif && toc?.contains(a)) montrer(toc, a);
+        }
+      };
+      let attend = false;
+      const planifier = () => {
+        if (attend) return;
+        attend = true;
+        requestAnimationFrame(() => {
+          attend = false;
+          suivre();
+        });
+      };
+      if (titres.length) {
+        addEventListener("scroll", planifier, { passive: true });
+        addEventListener("resize", planifier);
+        addEventListener("hashchange", planifier);
+        suivre();
+      }
 
       for (const pre of document.querySelectorAll(".prose pre")) {
         const boite = document.createElement("div");
@@ -235,7 +320,6 @@ const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/mai
       const champ = boite.querySelector("input")!;
       const liste = boite.querySelector<HTMLUListElement>(".docs-hits")!;
       const statut = boite.querySelector<HTMLElement>(".docs-status")!;
-      boite.hidden = false;
 
       let index: Promise<any[]> | undefined;
       const charger = () =>
