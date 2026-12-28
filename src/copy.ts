@@ -258,15 +258,15 @@ export const en: Copy = {
     items: [
       {
         q: "Can I print it wherever I want?",
-        a: "Yes. The output is a standard PDF at 300 dpi and there is no printing partner this software needs you to use. Print it at a shop, at a lab, or at home.",
+        a: "Yes. The output is a standard PDF at 300 dpi and there is no printing partner this software needs you to use. Print it at a shop, at a lab, or at home: in Send, choose “Another printer?” to get the version with bleed.",
       },
       {
         q: "Do my photographs go into a cloud?",
-        a: "Only if you order the printed book from the app: the album then goes to our relay as PDF, and on to Peecho, which sells the book, at the time of payment. The relay deletes it within 30 days; Peecho keeps its own copy for a while, as the privacy page explains. Otherwise nothing leaves your machine. Booklibre works with the network switched off, and it will keep working the day this project stops being maintained.",
+        a: "Only when you ask. If you order the printed book from the app, the album goes to our relay as PDF, and on to Peecho, which sells the book, at the time of payment. The relay deletes it within 30 days; Peecho keeps its own copy for a while, as the privacy page explains. If you share a preview, images of the pages go online for 30 days, and you can delete them sooner. If you connect your own AI assistant, what it reads goes through its service. Otherwise your photographs stay on your machine. Booklibre works with the network switched off, and it will keep working the day this project stops being maintained.",
       },
       {
         q: "Is this AI?",
-        a: "No language model, no prompt, no cloud inference. Perceptual hashes for duplicates, a sharpness measure, exposure, and face detection so heads do not get sliced. All local, all explained, all overridable. If an AI mode ever ships it will use your own key, stay optional, and never decide anything by itself.",
+        a: "Not the composition: no language model, no prompt, no cloud inference. Perceptual hashes for duplicates, a sharpness measure, exposure, and face detection so heads do not get sliced. All local, all explained, all overridable. An optional AI page lets you connect an assistant you already use, such as Claude or Codex, to edit an album on request. Nothing happens until you connect it; the pages and captions it reads then go through its service, and it cannot order or pay.",
       },
       {
         q: "Why not just use InDesign or Scribus?",
@@ -457,15 +457,15 @@ export const fr: Copy = {
     items: [
       {
         q: "Je peux imprimer où je veux ?",
-        a: "Oui. La sortie est un PDF standard à 300 dpi et ce logiciel n’a aucun imprimeur partenaire à vous imposer. Chez un imprimeur, dans un labo, ou chez vous.",
+        a: "Oui. La sortie est un PDF standard à 300 dpi et ce logiciel n’a aucun imprimeur partenaire à vous imposer. Chez un imprimeur, dans un labo, ou chez vous : dans Envoi, choisissez « Un autre imprimeur ? » pour avoir la version avec fond perdu.",
       },
       {
         q: "Mes photos partent dans un cloud ?",
-        a: "Seulement si vous commandez le livre imprimé depuis l’app : l’album part alors en PDF à notre relais, puis chez Peecho, qui vend le livre, au moment du paiement. Le relais l’efface sous 30 jours ; Peecho garde sa copie un temps, la page de confidentialité le détaille. Sinon, rien ne quitte votre machine. Booklibre fonctionne réseau coupé, et continuera de fonctionner le jour où ce projet cessera d’être maintenu.",
+        a: "Seulement si vous le demandez. Si vous commandez le livre imprimé depuis l’app, l’album part en PDF à notre relais, puis chez Peecho, qui vend le livre, au moment du paiement. Le relais l’efface sous 30 jours ; Peecho garde sa copie un temps, la page de confidentialité le détaille. Si vous partagez un aperçu, les images des pages sont en ligne 30 jours, et vous pouvez les supprimer avant. Si vous branchez votre propre assistant IA, ce qu’il lit passe par son service. Sinon, vos photos restent sur votre machine. Booklibre fonctionne réseau coupé, et continuera de fonctionner le jour où ce projet cessera d’être maintenu.",
       },
       {
         q: "C’est de l’IA ?",
-        a: "Aucun modèle de langage, aucun prompt, aucun appel réseau. Des hashs perceptuels pour les doublons, une mesure de netteté, l’exposition, et de la détection de visages pour ne pas couper les têtes. Tout est local, tout est expliqué, tout se corrige. Si un mode IA arrive un jour, il tournera avec votre clé, restera optionnel, et ne décidera jamais à votre place.",
+        a: "Pas pour la composition : aucun modèle de langage, aucun prompt, aucun appel réseau. Des hashs perceptuels pour les doublons, une mesure de netteté, l’exposition, et de la détection de visages pour ne pas couper les têtes. Tout est local, tout est expliqué, tout se corrige. Une page IA, facultative, permet de brancher un assistant que vous utilisez déjà, comme Claude ou Codex, pour modifier un album à votre demande. Rien ne se passe tant que vous ne l’avez pas branché ; les pages et les légendes qu’il lit passent alors par son service, et il ne peut ni commander ni payer.",
       },
       {
         q: "Pourquoi pas InDesign ou Scribus ?",
