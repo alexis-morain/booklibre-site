@@ -20,7 +20,17 @@ Try requests like these:
 
 ## Connect it
 
-Open the “AI” tab in Booklibre. It has the text to copy for Claude Desktop, Claude Code, Codex, Cursor, VS Code, LM Studio, Gemini CLI, Zed and a few others, with the place to paste it.
+Open the “AI” tab in Booklibre.
+
+1. Pick your AI: Claude Desktop, Claude Code, Codex, Cursor, VS Code, LM Studio, Gemini CLI, Zed or another one.
+2. Copy the text shown there and paste it into your AI. It holds the exact setup: the AI does it, keeps your other servers and checks that Booklibre answers.
+3. Restart your AI if it asks you to, then make a first request.
+
+Claude Desktop and LM Studio cannot change their settings from a conversation, so they guide you step by step.
+
+### By hand
+
+The tab also has the setup to copy yourself, folded under the text.
 
 With Claude Code on a Mac, it is one command:
 

@@ -32,7 +32,7 @@ The Windows version is built and tested automatically with every change, but it 
 Each installer comes with a `.sha256` file. On macOS, put both files in the same folder and run:
 
 ```bash
-shasum -a 256 -c Booklibre-1.5.1-macos-arm64.dmg.sha256
+shasum -a 256 -c Booklibre-1.5.2-macos-arm64.dmg.sha256
 ```
 
 The answer should end with `OK`.

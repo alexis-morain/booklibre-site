@@ -32,7 +32,7 @@ La version Windows est construite et testée automatiquement à chaque changemen
 Chaque installateur est accompagné d’un fichier `.sha256`. Sur macOS, mettez les deux dans le même dossier et lancez :
 
 ```bash
-shasum -a 256 -c Booklibre-1.5.1-macos-arm64.dmg.sha256
+shasum -a 256 -c Booklibre-1.5.2-macos-arm64.dmg.sha256
 ```
 
 La réponse doit se terminer par `OK`.

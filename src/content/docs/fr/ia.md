@@ -20,7 +20,17 @@ Essayez des demandes comme celles-ci :
 
 ## Le brancher
 
-Ouvrez l’onglet « IA » dans Booklibre. Il donne le texte à copier pour Claude Desktop, Claude Code, Codex, Cursor, VS Code, LM Studio, Gemini CLI, Zed et quelques autres, avec l’endroit où le coller.
+Ouvrez l’onglet « IA » dans Booklibre.
+
+1. Choisissez votre IA : Claude Desktop, Claude Code, Codex, Cursor, VS Code, LM Studio, Gemini CLI, Zed ou une autre.
+2. Copiez le texte proposé et collez-le dans votre IA. Il contient le réglage exact : elle s’en charge, garde vos autres serveurs et vérifie que Booklibre répond.
+3. Relancez votre IA si elle vous le demande, puis faites une première demande.
+
+Claude Desktop et LM Studio ne peuvent pas modifier leurs réglages depuis une conversation : elles vous guident pas à pas.
+
+### À la main
+
+L’onglet donne aussi le réglage à copier vous-même, replié sous le texte.
 
 Avec Claude Code sur Mac, une commande suffit :
 
