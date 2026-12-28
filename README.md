@@ -94,6 +94,25 @@ Pour essayer un article avant de le programmer : le poser avec une date
 passée, `npm run build`, regarder `dist/`, puis le retirer ou lui remettre sa
 vraie date.
 
+## La documentation
+
+`/docs/` et `/fr/docs/`, une page markdown par sujet et par langue dans
+`src/content/docs/{en,fr}/`. Elle décrit la **version publiée**, jamais `main` :
+le numéro est dans `uiDocs.version` (`src/lib/docs.ts`), à relever à chaque
+sortie, après avoir relu ce qui change.
+
+- **Le plan** est dans `src/lib/sommaire.js` : ajouter une page, c'est ajouter
+  sa clé, puis un fichier par langue avec cette clé en `key`. Le build casse si
+  une page manque, n'est pas au sommaire ou n'est pas traduite.
+- **Frontmatter** : `title`, `description` (170 signes au plus), `key`, et `menu`
+  si le titre est trop long pour le plan. Le slug est le nom du fichier.
+- **Dans le texte** : `<div class="note">`, `<ol class="path">`, `<dl>`, `<kbd>`
+  et des schémas SVG aux classes `d-*`, tous stylés par `src/styles/docs.css`.
+- **La recherche** se fait dans le navigateur (`src/lib/chercher.js`), sur un
+  `recherche.json` par langue écrit au build.
+- **Les captures** (`public/images/docs/`, 1720 × 1075) viennent de `/demo/`,
+  dans la langue de la page. Photos de Basile Morin, CC BY-SA 4.0.
+
 ## Les quatre bascules qui restent
 
 1. **Le domaine.** Dans `astro.config.mjs` : `site` devient le domaine, `base`

@@ -7,6 +7,7 @@ import Attente from "../components/Attente.astro";
 import Pied from "../components/Pied.astro";
 import "../styles/global.css";
 import { articles, indexPath, jsonLd, absolute, ui } from "../lib/blog";
+import { docsPath, uiDocs } from "../lib/docs";
 
 interface Props {
   copy: Copy;
@@ -90,6 +91,7 @@ const alt = new URL(url(copy.altHref), Astro.site).href;
           <a href="#promise">{copy.nav.promise}</a>
           <a href="#print">{copy.nav.print}</a>
           <a href="#faq">{copy.nav.faq}</a>
+          <a href={docsPath(copy.lang)}>{uiDocs[copy.lang].docs}</a>
           {hasBlog && <a href={indexPath(copy.lang)}>{ui[copy.lang].blog}</a>}
           <a class="lang" href={url(copy.altHref)} title={copy.altTitle} hreflang={copy.lang === "en" ? "fr" : "en"}>
             {copy.altLabel}

@@ -1,0 +1,16 @@
+---
+// L'accueil de la documentation (slug absent) et chacune de ses pages.
+import Docs from "../../layouts/Docs.astro";
+import { pages, slugDoc } from "../../lib/docs";
+
+export async function getStaticPaths() {
+  return [
+    { params: { slug: undefined }, props: {} },
+    ...(await pages("en")).map((page) => ({ params: { slug: slugDoc(page) }, props: { page } })),
+  ];
+}
+
+const { page } = Astro.props;
+---
+
+<Docs lang="en" page={page} />

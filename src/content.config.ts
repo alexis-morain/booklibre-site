@@ -26,4 +26,18 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+/** La documentation (README, « La documentation »). L'ordre et les rubriques sont
+ *  dans `src/lib/sommaire.js`, pas ici : une page absente du sommaire casse le build. */
+const docs = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/docs" }),
+  schema: z.object({
+    title: z.string(),
+    /** Le nom court de la page dans le menu, si le titre est trop long pour lui. */
+    menu: z.string().optional(),
+    description: z.string().max(170),
+    /** Identique sur les deux langues, et présente dans le sommaire. */
+    key: z.string(),
+  }),
+});
+
+export const collections = { blog, docs };

@@ -1,0 +1,298 @@
+---
+// Une page de la documentation, ou son accueil. Même masthead et même pied que
+// le reste du site ; à gauche le plan, à droite les titres de la page.
+import "../styles/global.css";
+import "../styles/docs.css";
+import Umami from "../components/Umami.astro";
+import Pied from "../components/Pied.astro";
+import { render } from "astro:content";
+import { en, fr, config } from "../copy";
+import { absolute, articles, indexPath, jsonLd, prefix, ui, type Lang } from "../lib/blog";
+import { docsPath, menuDoc, pagePath, pages, rubriques, uiDocs, type Page } from "../lib/docs";
+
+interface Props {
+  lang: Lang;
+  /** La page affichée ; absente sur l'accueil de la documentation. */
+  page?: Page;
+}
+
+const { lang, page } = Astro.props;
+const t = uiDocs[lang];
+const b = ui[lang];
+const copy = lang === "fr" ? fr : en;
+const other: Lang = lang === "fr" ? "en" : "fr";
+
+const liste = await pages(lang);
+const plan = await rubriques(lang);
+const rang = page ? liste.findIndex((p) => p.id === page.id) : -1;
+const avant = rang > 0 ? liste[rang - 1] : undefined;
+const apres = page ? liste[rang + 1] : undefined;
+const traduction = page ? (await pages(other)).find((p) => p.data.key === page.data.key)! : undefined;
+const rubrique = page ? plan.find((r) => r.pages.some((p) => p.id === page.id)) : undefined;
+const hasBlog = (await articles(lang)).length > 0;
+
+const path = page ? pagePath(page) : docsPath(lang);
+const altPath = traduction ? pagePath(traduction) : docsPath(other);
+const canonical = absolute(path);
+const social = absolute("/social.png");
+const title = page ? `${page.data.title} · Booklibre` : t.title;
+const description = page ? page.data.description : t.description;
+
+const rendered = page ? await render(page) : undefined;
+const Content = rendered?.Content;
+const titres = (rendered?.headings ?? []).filter((h) => h.depth === 2 || h.depth === 3);
+
+const crumbs = [
+  { name: b.home, href: `${prefix(lang)}/` },
+  { name: t.docs, href: docsPath(lang) },
+  ...(page ? [{ name: page.data.title, href: path }] : []),
+];
+const org = { "@type": "Organization", name: "Booklibre", url: absolute("/") };
+const graph: object[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absolute(c.href) })),
+  },
+];
+if (page) {
+  graph.push({
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: page.data.title,
+    description,
+    inLanguage: lang,
+    author: org,
+    publisher: org,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    image: social,
+    url: canonical,
+  });
+}
+const editer = page && `https://github.com/alexis-morain/booklibre-site/edit/main/src/content/docs/${page.id}.md`;
+---
+
+<!doctype html>
+<html lang={lang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={absolute(altPath)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(lang === "en" ? path : altPath)} />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta property="og:type" content={page ? "article" : "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_GB"} />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {graph.map((g) => <script type="application/ld+json" set:html={jsonLd(g)} />)}
+    <Umami />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">{b.skip}</a>
+
+    <div class="wrap">
+      <header class="masthead">
+        <a class="mark" href={`${prefix(lang)}/`}><i aria-hidden="true"></i>Booklibre</a>
+        <nav aria-label="Sections">
+          <a href={docsPath(lang)} aria-current={page ? "true" : "page"}>{t.docs}</a>
+          {hasBlog && <a href={indexPath(lang)}>{b.blog}</a>}
+          <a class="lang" href={altPath} title={lang === "fr" ? "Read this in English" : "Lire en français"} hreflang={other}>
+            {lang === "fr" ? "English" : "Français"}
+          </a>
+        </nav>
+        <a class="btn btn-sm" href={b.getHref}>{b.get}</a>
+      </header>
+    </div>
+
+    <div class:list={["wrap", "docs", { "docs-home": !page }]}>
+      <div class="docs-side">
+        <search class="docs-search" data-index={`${docsPath(lang)}recherche.json`} data-none={t.none} data-count={t.count("{n}")} hidden>
+          <label for="docs-q">{t.search}</label>
+          <input id="docs-q" type="search" autocomplete="off" spellcheck="false" />
+          <p class="docs-status" role="status"></p>
+          <ul class="docs-hits" hidden></ul>
+        </search>
+        <details class="docs-menu" open>
+          <summary>{t.menu}</summary>
+          <nav aria-label={t.h1}>
+            {plan.map((r) => (
+              <>
+                <p class="docs-group">{r.titre}</p>
+                <ul>
+                  {r.pages.map((p) => (
+                    <li><a href={pagePath(p)} aria-current={p.id === page?.id ? "page" : undefined}>{menuDoc(p)}</a></li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </nav>
+        </details>
+      </div>
+
+      <main id="main" class="docs-main">
+        <nav class="crumbs" aria-label={b.breadcrumb}>
+          <ol>
+            <li><a href={docsPath(lang)} aria-current={page ? undefined : "page"}>{t.docs}</a></li>
+            {rubrique && <li><span>{rubrique.titre}</span></li>}
+          </ol>
+        </nav>
+
+        {page && Content ? (
+          <article>
+            <h1>{page.data.title}</h1>
+            <p class="lede">{description}</p>
+            <div class="prose">
+              <Content />
+            </div>
+          </article>
+        ) : (
+          <>
+            <h1>{t.h1}</h1>
+            <p class="lede">{description}</p>
+            <slot />
+            {plan.map((r) => (
+              <section class="docs-shelf">
+                <h2>{r.titre}</h2>
+                <ul>
+                  {r.pages.map((p) => (
+                    <li>
+                      <a href={pagePath(p)}>{p.data.title}</a>
+                      <p>{p.data.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </>
+        )}
+
+        {page && (
+          <nav class="docs-next" aria-label={`${t.prev}, ${t.next}`}>
+            {avant && <a href={pagePath(avant)} rel="prev"><span>{t.prev}</span>{avant.data.title}</a>}
+            {apres && <a class="is-next" href={pagePath(apres)} rel="next"><span>{t.next}</span>{apres.data.title}</a>}
+          </nav>
+        )}
+        <p class="docs-foot">
+          {t.version}
+          {editer && <a href={editer}>{t.edit}</a>}
+          <a href={config.discussions}>{t.ask}</a>
+        </p>
+      </main>
+
+      {titres.length > 1 && (
+        <nav class="docs-toc" aria-label={t.toc}>
+          <p class="docs-group">{t.toc}</p>
+          <ul>
+            {titres.map((h) => <li class={h.depth === 3 ? "is-sub" : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+    </div>
+
+    <Pied copy={copy} />
+
+    <script is:inline define:vars={{ copier: t.copy, copie: t.copied }}>
+      // Le plan est ouvert dans le HTML (il marche sans script) ; sur un petit
+      // écran il se replie, pour que la page commence par son titre.
+      const menu = document.querySelector(".docs-menu");
+      const etroit = matchMedia("(max-width: 60rem)");
+      const plier = () => (menu.open = !etroit.matches);
+      plier();
+      etroit.addEventListener("change", plier);
+      const ici = menu.querySelector('[aria-current="page"]');
+      const cote = document.querySelector(".docs-side");
+      if (ici && !etroit.matches) cote.scrollTop = ici.offsetTop - cote.clientHeight / 2;
+
+      for (const pre of document.querySelectorAll(".prose pre")) {
+        const boite = document.createElement("div");
+        boite.className = "code";
+        pre.replaceWith(boite);
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.textContent = copier;
+        bouton.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(pre.textContent.trimEnd());
+          bouton.textContent = copie;
+          setTimeout(() => (bouton.textContent = copier), 1600);
+        });
+        boite.append(pre, bouton);
+      }
+    </script>
+    <script>
+      import { chercher } from "../lib/chercher.js";
+
+      const boite = document.querySelector<HTMLElement>(".docs-search")!;
+      const champ = boite.querySelector("input")!;
+      const liste = boite.querySelector<HTMLUListElement>(".docs-hits")!;
+      const statut = boite.querySelector<HTMLElement>(".docs-status")!;
+      boite.hidden = false;
+
+      let index: Promise<any[]> | undefined;
+      const charger = () =>
+        (index ??= fetch(boite.dataset.index!)
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+          .catch(() => {
+            index = undefined;
+            return [];
+          }));
+
+      const montrer = async () => {
+        const q = champ.value;
+        const trouves = q.trim().length < 2 ? undefined : chercher(await charger(), q);
+        if (q !== champ.value) return;
+        liste.hidden = !trouves?.length;
+        statut.textContent = !trouves ? "" : trouves.length ? boite.dataset.count!.replace("{n}", String(trouves.length)) : boite.dataset.none!;
+        statut.classList.toggle("is-empty", trouves?.length === 0);
+        liste.replaceChildren(
+          ...(trouves ?? []).map((r: any) => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = r.u;
+            const page = document.createElement("b");
+            page.textContent = r.t || r.p;
+            const ou = document.createElement("span");
+            ou.textContent = r.t ? r.p : r.extrait;
+            a.append(page, ou);
+            li.append(a);
+            return li;
+          }),
+        );
+      };
+      const fermer = () => {
+        champ.value = "";
+        montrer();
+      };
+
+      champ.addEventListener("focus", charger, { once: true });
+      champ.addEventListener("input", montrer);
+      liste.addEventListener("click", fermer);
+      document.addEventListener("keydown", (e) => {
+        const saisie = (e.target as HTMLElement).closest("input, textarea");
+        if (e.key === "/" && !saisie && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          champ.focus();
+        } else if (e.key === "Escape" && boite.contains(e.target as Node)) {
+          fermer();
+          champ.focus();
+        } else if (e.key === "Enter" && e.target === champ) {
+          liste.querySelector("a")?.click();
+        } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && boite.contains(e.target as Node)) {
+          const liens = [...liste.querySelectorAll("a")];
+          const i = liens.indexOf(document.activeElement as HTMLAnchorElement) + (e.key === "ArrowDown" ? 1 : -1);
+          e.preventDefault();
+          (liens[i] ?? (i < 0 ? champ : liens[liens.length - 1]))?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

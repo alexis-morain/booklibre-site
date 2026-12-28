@@ -4,6 +4,7 @@
 // confiance auprès des moteurs.
 import type { APIRoute } from "astro";
 import { articles, articlePath, indexPath, absolute, translationOf, isoDay, type Lang } from "../lib/blog";
+import { docsPath, pagePath, pages } from "../lib/docs";
 
 interface Entree {
   path: string;
@@ -21,6 +22,13 @@ export const GET: APIRoute = async () => {
     { path: "/support/", alternates: { en: "/support/", fr: "/fr/soutenir/" } },
     { path: "/fr/soutenir/", alternates: { en: "/support/", fr: "/fr/soutenir/" } },
   ];
+
+  // Les deux langues suivent le même sommaire : le rang relie les traductions.
+  const docs = { en: await pages("en"), fr: await pages("fr") };
+  for (const lang of ["en", "fr"] as const) {
+    entrees.push({ path: docsPath(lang), alternates: { en: docsPath("en"), fr: docsPath("fr") } });
+    docs[lang].forEach((p, i) => entrees.push({ path: pagePath(p), alternates: { en: pagePath(docs.en[i]), fr: pagePath(docs.fr[i]) } }));
+  }
 
   const parLangue = { en: await articles("en"), fr: await articles("fr") };
   for (const lang of ["en", "fr"] as const) {

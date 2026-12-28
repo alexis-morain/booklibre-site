@@ -1,0 +1,515 @@
+/* The documentation. Same page, same ink, same three corners as the rest of the
+   site (global.css); what is new is the frame: the plan on the left, the text in
+   the middle, the titles of the page on the right. Nothing moves. */
+
+.docs {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 43rem) 11.5rem;
+  justify-content: space-between;
+  gap: 0 2.5rem;
+  align-items: start;
+}
+
+.docs-home {
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+}
+
+/* ---- the plan ------------------------------------------------------------ */
+
+.docs-side,
+.docs-toc {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 1.75rem 0 2.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* The focus ring needs room inside a box that scrolls. */
+.docs-side {
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+
+.docs-group {
+  margin: 1.5rem 0 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-strong);
+}
+
+.docs-side nav > .docs-group:first-child,
+.docs-toc > .docs-group {
+  margin-top: 0;
+}
+
+.docs-side ul,
+.docs-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-side li a,
+.docs-toc li a {
+  display: block;
+  padding: 0.24rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.docs-side nav li a {
+  margin: 0 -0.6rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--r-ctl);
+}
+
+.docs-side li a:hover,
+.docs-toc li a:hover {
+  color: var(--ink-strong);
+}
+
+.docs-side nav a[aria-current="page"] {
+  background: var(--action-tint);
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.docs-menu summary {
+  display: none;
+}
+
+.docs-toc li a {
+  font-size: 0.85rem;
+}
+
+.docs-toc .is-sub a {
+  padding-left: 0.85rem;
+}
+
+/* ---- the search ---------------------------------------------------------- */
+
+.docs-search {
+  display: block;
+  margin-bottom: 1.6rem;
+}
+
+.docs-search[hidden] {
+  display: none;
+}
+
+.docs-search label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* 1rem and no less: below 16px iOS zooms the page when the field takes focus. */
+.docs-search input {
+  width: 100%;
+  height: 2.4rem;
+  padding: 0 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 55%, transparent);
+  border-radius: var(--r-ctl);
+  background: var(--ground);
+  color: var(--ink-strong);
+  font: 1rem/1 var(--sans);
+}
+
+.docs-search input:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+.docs-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.docs-status.is-empty {
+  position: static;
+  width: auto;
+  height: auto;
+  margin-top: 0.6rem;
+  clip-path: none;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.docs-side .docs-hits {
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--ground);
+}
+
+.docs-hits li + li {
+  border-top: 1px solid var(--line);
+}
+
+.docs-side .docs-hits a {
+  padding: 0.55rem 0.7rem;
+}
+
+.docs-hits a:hover,
+.docs-hits a:focus-visible {
+  background: var(--wash);
+}
+
+.docs-hits a:focus-visible {
+  outline-offset: -2px;
+}
+
+.docs-hits b,
+.docs-hits span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.docs-hits span {
+  font-size: 0.8125rem;
+}
+
+/* ---- the text ------------------------------------------------------------ */
+
+.docs-main {
+  padding-bottom: 4rem;
+}
+
+.docs-main h1 {
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+}
+
+.docs-main .lede {
+  margin-top: 0.9rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.docs-main .prose h2 {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 1.5rem;
+}
+
+.docs-main .prose h3 {
+  scroll-margin-top: 1.5rem;
+}
+
+.docs-main .prose h2 + h3 {
+  margin-top: 1.25rem;
+}
+
+.prose kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: var(--r-tag);
+  background: var(--wash);
+  color: var(--ink-strong);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.docs-main .prose td:first-child {
+  min-width: 8.5rem;
+}
+
+.docs-main .prose dl {
+  margin: 1.5rem 0 0;
+}
+
+.docs-main .prose dt {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.docs-main .prose dd {
+  margin: 0.25rem 0 0;
+}
+
+/* A thing to know before doing it. Said by a word and a ground, not by a stripe. */
+.note {
+  margin: 1.75rem 0 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--r-ctl);
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+
+.note > :first-child {
+  margin-top: 0;
+}
+
+.code {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.docs-main .prose .code pre {
+  margin: 0;
+  padding-right: 5.5rem;
+}
+
+.code button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  height: 2rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--ground);
+  color: var(--ink);
+  font: 600 0.8125rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.code button:hover {
+  background: var(--action-tint);
+}
+
+/* Sur un téléphone, le bouton a sa ligne : il cacherait la fin du code. */
+@media (max-width: 40rem) {
+  .docs-main .prose .code pre {
+    padding: 3.25rem 1.1rem 1rem;
+  }
+}
+
+/* ---- figures ------------------------------------------------------------- */
+
+.prose figure {
+  margin: 2rem 0 0;
+}
+
+.prose figure img {
+  margin: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.prose figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.prose figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+
+/* Drawings share the page's tokens, so they follow the dark theme by themselves. */
+.d-sheet { fill: var(--paper); stroke: color-mix(in srgb, var(--paper-ink) 28%, transparent); }
+.d-photo { fill: color-mix(in srgb, var(--paper-ink) 26%, var(--paper)); }
+.d-photo-b { fill: color-mix(in srgb, var(--paper-ink) 42%, var(--paper)); }
+.d-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.d-dash { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.d-mark { fill: none; stroke: var(--chap-rule); stroke-width: 2; }
+.d-out { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: 0.55; }
+.d-text { fill: var(--ink); font-size: 14px; }
+.d-small { fill: var(--muted); font-size: 13px; }
+.d-onpaper { fill: var(--paper-ink); font-size: 13px; }
+
+/* The path of a photograph through the engine: what goes in, what comes out. */
+.prose .path {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.prose .path li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .path span {
+  grid-column: 2;
+}
+
+.prose .path b {
+  grid-row: 1;
+}
+
+/* ---- the home page and the way out ---------------------------------------- */
+
+.docs-home .docs-main {
+  max-width: 52rem;
+}
+
+.docs-shelf {
+  padding: 0;
+  margin-top: 3rem;
+}
+
+.docs-shelf h2 {
+  font-size: 1.35rem;
+}
+
+.docs-shelf ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.docs-shelf li {
+  padding: 0.95rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-shelf a {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.docs-shelf p {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.docs-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.docs-next a {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.docs-next .is-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.docs-next span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.docs-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin-top: 2.5rem;
+  max-width: none;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---- smaller windows ------------------------------------------------------ */
+
+@media (max-width: 76rem) {
+  .docs {
+    grid-template-columns: 13.5rem minmax(0, 43rem);
+    justify-content: start;
+    gap: 0 3rem;
+  }
+
+  .docs-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 60rem) {
+  .docs,
+  .docs-home {
+    display: block;
+  }
+
+  .docs-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 1.25rem 0 0;
+  }
+
+  .docs-search {
+    margin-bottom: 0.75rem;
+  }
+
+  .docs-menu {
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+  }
+
+  .docs-menu summary {
+    display: list-item;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-strong);
+    cursor: pointer;
+  }
+
+  .docs-menu nav {
+    padding: 0 0.9rem 1rem;
+  }
+
+  .docs-side li a {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .docs-main {
+    max-width: 43rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .docs-shelf ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose .path li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose .path span,
+  .prose .path b {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

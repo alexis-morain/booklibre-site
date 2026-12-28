@@ -15,4 +15,7 @@ export default defineConfig({
   output: "static",
   build: { inlineStylesheets: "always" },
   compressHTML: true,
+  // Pas de coloration : les blocs de code gardent l'encre de la page, en clair
+  // comme en sombre, et la page ne porte pas un style par mot.
+  markdown: { syntaxHighlight: false },
 });
